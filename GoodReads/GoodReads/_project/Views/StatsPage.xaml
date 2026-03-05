@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:GoodReads.Models"
+             xmlns:views="clr-namespace:GoodReads.Views"
+             x:DataType="views:StatsPage"
+             x:Class="GoodReads.Views.StatsPage"
+             Title="Statistiche"
+             BackgroundColor="White"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto, *">
+        <Grid Grid.Row="0" 
+              BackgroundColor="White" 
+              HeightRequest="100" 
+              Padding="20,0" 
+              ColumnDefinitions="*, Auto"
+              ZIndex="10">   
+
+            <HorizontalStackLayout Grid.Column="0" 
+                                   Spacing="25" 
+                                   VerticalOptions="Center">
+                <Label x:Name="BackArrow"
+                       Text="&#xf060;" 
+                       FontFamily="FontAwesome"
+                       FontSize="35"
+                       TextColor="Black"
+                       VerticalOptions="Center">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBackClicked"/>
+                        <PointerGestureRecognizer PointerEntered="OnBackHoverEnter" 
+                                                  PointerExited="OnBackHoverExit" />
+                    </Label.GestureRecognizers>
+                </Label>
+                
+                <Label VerticalOptions="Center">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="ciao" 
+                                  FontSize="40" 
+                                  TextColor="Black" 
+                                  FontFamily="PoppinsThin" />
+                            <Span Text="Ospite" 
+                                  x:Name="UsernameLabel" 
+                                  FontSize="40" 
+                                  TextColor="Black"
+                                  FontAttributes="Bold" 
+                                  FontFamily="PoppinsRegular"/>
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+            </HorizontalStackLayout>
+
+            <Label Grid.Column="1" 
+                   x:Name="BtnLogout" 
+                   Text="Logout" 
+                   FontFamily="PoppinsRegular" 
+                   FontSize="35" 
+                   TextColor="Black"
+                   VerticalOptions="Center" 
+                   HorizontalOptions="End">
+
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnLogoutClicked"/>
+                    <PointerGestureRecognizer PointerEntered="OnLogoutHoverEnter" 
+                                              PointerExited="OnLogoutHoverExit" />
+                </Label.GestureRecognizers>
+            </Label>
+        </Grid>
+        
+
+        <Border Grid.Row="1" 
+                BackgroundColor="#C5A3D6" 
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 0"
+                Padding="20"
+                Margin="0"
+                VerticalOptions="FillAndExpand">
+            
+            <Grid RowDefinitions="Auto, *">
+                <Label Grid.Row="0" 
+                       VerticalOptions="Center" 
+                       HorizontalOptions="Start"
+                       Margin="0,0,0,20">
+
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="reading" 
+                                  FontSize="40" 
+                                  TextColor="White" 
+                                  FontFamily="PoppinsThin"/>
+                            <Span Text="Stats" 
+                                  FontSize="40" 
+                                  TextColor="White" 
+                                  FontFamily="PoppinsRegular"/>
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+
+
+
+                <Border Grid.Row="1"
+                        BackgroundColor="White" 
+                        StrokeShape="RoundRectangle 20" 
+                        StrokeThickness="0"
+                        Padding="0"
+                        VerticalOptions="FillAndExpand"> 
+                    
+                    <VerticalStackLayout Spacing="25" Padding="20,0,20,0">
+                        <Grid ColumnDefinitions="*, Auto, Auto" ColumnSpacing="20" Margin="0,20">   
+
+                            <Border Grid.Column="0"
+                                    BackgroundColor="#E8E8E8" 
+                                    StrokeShape="RoundRectangle 10" 
+                                    Padding="20" 
+                                    StrokeThickness="0"
+                                    HeightRequest="335"
+                                    HorizontalOptions="Fill"> 
+                                    
+                                <VerticalStackLayout VerticalOptions="Start" Spacing="25">
+                                    
+                                    <Label Text="Livello Attuale" 
+                                        TextColor="Black" 
+                                        FontSize="30" 
+                                        FontFamily="PoppinsRegular"
+                                        HorizontalOptions="Start"/>
+
+                                    <Label Text="{Binding UserLevel.Nome}" 
+                                        FontSize="40"
+                                        FontAttributes="Bold" 
+                                        FontFamily="PoppinsBold"
+                                        TextColor="#6C63FF"
+                                        HorizontalOptions="Start"
+                                        HorizontalTextAlignment="Center"/>
+                                    
+                                    <ProgressBar Progress="{Binding UserLevel.ProgressoPercentuale}" 
+                                                    ProgressColor="#6C63FF" 
+                                                    HeightRequest="15"
+                                                    ScaleY="4"
+                                                    HorizontalOptions="Fill"/>
+                                    
+                                    <VerticalStackLayout Spacing="5">
+                                        <Label Text="{Binding UserLevel.XpTotali, StringFormat='{0} XP Totali'}" 
+                                            FontSize="20" 
+                                            TextColor="Black" 
+                                            FontAttributes="Bold"
+                                            FontFamily="PoppinsBold"
+                                            HorizontalOptions="End"/>
+                                        
+                                        <Label Text="{Binding UserLevel.XpMancanti, StringFormat='-{0} XP al prossimo'}" 
+                                            FontSize="14" 
+                                            TextColor="#666666" 
+                                            HorizontalOptions="End"/>
+                                    </VerticalStackLayout>
+
+                                    <Label Text="Accumula pagine e sali di livello" 
+                                        FontSize="20"
+                                        FontAttributes="Bold" 
+                                        FontFamily="PoppinsBold"
+                                        TextColor="Black"
+                                        HorizontalOptions="Start"
+                                        HorizontalTextAlignment="Center"/>
+                                </VerticalStackLayout>
+                            </Border>                             
+
+                            <Grid Grid.Column="1" 
+                                    RowDefinitions="Auto, Auto"
+                                    ColumnDefinitions="300, 300" 
+                                    RowSpacing="15" 
+                                    ColumnSpacing="15">
+                                
+                                <Border Grid.Row="0" 
+                                        Grid.Column="0" 
+                                        HeightRequest="160"
+                                        BackgroundColor="#E8E8E8" 
+                                        StrokeShape="RoundRectangle 10" 
+                                        Padding="10" 
+                                        StrokeThickness="0">
+                                    <VerticalStackLayout VerticalOptions="Center">
+                                        <Label Text="Libri" 
+                                                TextColor="Black" 
+                                                FontFamily="PoppinsRegular"
+                                                FontSize="35"
+                                                FontAttributes="Bold"/>
+                                        <Label Text="{Binding KpiGenerali.LibriTotali}"
+                                                TextColor="Black"
+                                                FontFamily="PoppinsBold"
+                                                FontSize="45" 
+                                                FontAttributes="Bold"/>
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <Border Grid.Row="0" 
+                                        Grid.Column="1" 
+                                        HeightRequest="160"
+                                        BackgroundColor="#E8E8E8" 
+                                        StrokeShape="RoundRectangle 10" 
+                                        Padding="10" 
+                                        StrokeThickness="0">
+                                    <VerticalStackLayout VerticalOptions="Center">
+                                        <Label Text="Pagine" 
+                                                TextColor="Black" 
+                                                FontFamily="PoppinsRegular"
+                                                FontSize="35"
+                                                FontAttributes="Bold"/>
+                                        <Label Text="{Binding KpiGenerali.PagineTotali}" 
+                                                TextColor="Black"
+                                                FontFamily="PoppinsBold"
+                                                FontSize="45"  
+                                                FontAttributes="Bold"/>
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <Border Grid.Row="1" 
+                                        Grid.Column="0" 
+                                        HeightRequest="160"
+                                        BackgroundColor="#E8E8E8" 
+                                        StrokeShape="RoundRectangle 10" 
+                                        Padding="10" 
+                                        StrokeThickness="0">
+                                    <VerticalStackLayout VerticalOptions="Center">
+                                        <Label Text="Review" 
+                                                TextColor="Black" 
+                                                FontFamily="PoppinsRegular"
+                                                FontSize="35"
+                                                FontAttributes="Bold"/>
+                                        <HorizontalStackLayout Spacing="10" HorizontalOptions="Start" VerticalOptions="Start">
+                                            <Label Text="{Binding KpiGenerali.RecensioniTotali}" 
+                                                TextColor="Black"
+                                                FontFamily="PoppinsBold"
+                                                FontSize="45"  
+                                                FontAttributes="Bold"
+                                                VerticalOptions="End"/>
+                                            
+                                            <Label Text="{Binding KpiGenerali.TassoRecensioni, StringFormat='({0})'}" 
+                                                TextColor="Black" 
+                                                FontSize="25" 
+                                                Opacity="0.6"
+                                                FontAttributes="Bold"
+                                                VerticalOptions="End"
+                                                Margin="0,0,0,10"/>
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <Border Grid.Row="1" 
+                                        Grid.Column="1" 
+                                        HeightRequest="160"
+                                        BackgroundColor="#E8E8E8" 
+                                        StrokeShape="RoundRectangle 10" 
+                                        Padding="10" 
+                                        StrokeThickness="0">
+                                    <VerticalStackLayout VerticalOptions="Center">
+                                        <Label Text="Ore" 
+                                                TextColor="Black" 
+                                                FontFamily="PoppinsRegular"
+                                                FontSize="35"
+                                                FontAttributes="Bold"/>
+                                        <Label Text="{Binding KpiGenerali.OreTotali}" 
+                                                TextColor="Black"
+                                                FontFamily="PoppinsBold"
+                                                FontSize="45"  
+                                                FontAttributes="Bold"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+
+
+                            <Border Grid.Column="2" 
+                                    BackgroundColor="#E8E8E8" 
+                                    StrokeShape="RoundRectangle 10" 
+                                    Padding="0"
+                                    HeightRequest="335"
+                                    StrokeThickness="0">
+                                
+                                <Grid RowDefinitions="Auto, *, Auto" RowSpacing="5">
+                                    <Label Text="Libro Record" 
+                                            TextColor="Black" 
+                                            FontSize="30" 
+                                            FontFamily="PoppinsRegular"
+                                            FontAttributes="Bold"
+                                            HorizontalOptions="Center"
+                                            Margin="0,10,0,5"/>
+
+                                    <Image Grid.Row="1" 
+                                            Source="{Binding KpiGenerali.ImmagineLibroRecord}" 
+                                            Aspect="AspectFit"
+                                            VerticalOptions="Center"
+                                            HorizontalOptions="Center"
+                                            HeightRequest="220"
+                                            WidthRequest="200"
+                                            Margin="0,5"/>
+
+                                    <HorizontalStackLayout Grid.Row="2" Padding="10" HorizontalOptions="Center" VerticalOptions="Center">
+                                        <Label Text="{Binding KpiGenerali.LibroRecord}" 
+                                            TextColor="Black" 
+                                            FontSize="25" 
+                                            FontAttributes="Bold" 
+                                            FontFamily="PoppinsRegular"
+                                            LineBreakMode="TailTruncation"
+                                            MaxLines="2"/>
+                                        
+                                        <Label Text="{Binding KpiGenerali.PagineRecord, StringFormat='({0} pagine)'}" 
+                                            TextColor="Black" 
+                                            FontSize="20"
+                                            FontFamily="PoppinsBold"
+                                            Opacity="0.9"
+                                            VerticalOptions="End"
+                                            Margin="5,0,0,5"/>
+                                    </HorizontalStackLayout>
+                                </Grid>
+                            </Border>
+                        </Grid>
+
+                        <VerticalStackLayout Spacing="15" Margin="0,80,0,0">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <Label Text="Attività Mensile" 
+                                        FontFamily="PoppinsRegular" 
+                                        FontSize="30" 
+                                        TextColor="Black"
+                                        VerticalOptions="Center"/>
+                                <Border Grid.Column="1"
+                                        StrokeThickness="0" 
+                                        StrokeShape="RoundRectangle 15" 
+                                        Padding="10,5" 
+                                        BackgroundColor="#E8E8E8">
+                                    <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
+                                        <Label Text="&#xf0d9;" 
+                                                FontFamily="FontAwesome"
+                                                TextColor="Black" 
+                                                FontSize="18"
+                                                VerticalOptions="Center">
+                                                <Label.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="OnPrevYearClicked"/>
+                                                    <PointerGestureRecognizer PointerEntered="OnArrowPointerEntered"
+                                                                                PointerExited="OnArrowPointerExited"/>
+                                                </Label.GestureRecognizers>
+                                        </Label>
+                                        <Label Text="{Binding AnnoSelezionato}" 
+                                                TextColor="Black" 
+                                                FontAttributes="Bold" 
+                                                FontSize="20" 
+                                                VerticalOptions="Center"/>
+                                        <Label Text="&#xf0da;" 
+                                                FontFamily="FontAwesome"
+                                                TextColor="Black"
+                                                FontSize="18" 
+                                                VerticalOptions="Center">
+                                                <Label.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="OnNextYearClicked"/>
+                                                    <PointerGestureRecognizer PointerEntered="OnArrowPointerEntered"
+                                                                                PointerExited="OnArrowPointerExited"/>
+                                                </Label.GestureRecognizers>
+                                        </Label>
+                                    </HorizontalStackLayout>
+                                </Border>
+                            </Grid>
+
+                            <CollectionView ItemsSource="{Binding StoricoVisualizzato}" 
+                                            HeightRequest="600" 
+                                            VerticalScrollBarVisibility="Never"
+                                            Margin="0"
+                                            InputTransparent="True">
+
+                                <CollectionView.ItemsLayout>
+                                    <GridItemsLayout Orientation="Vertical" 
+                                                        Span="4" 
+                                                        HorizontalItemSpacing="20" 
+                                                        VerticalItemSpacing="20"/>
+                                </CollectionView.ItemsLayout>
+
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="models:StoricoMensile">
+                                        <Border StrokeShape="RoundRectangle 12"
+                                                StrokeThickness="1"
+                                                Stroke="#FFE4E4E4"
+                                                BackgroundColor="White"
+                                                HeightRequest="120"
+                                                Padding="0">
+                                            <Grid ColumnDefinitions="6, *">
+                                                <BoxView Grid.Column="0" Color="#6C63FF" WidthRequest="8"/>
+                                                <Grid Grid.Column="1" RowDefinitions="Auto, *" Padding="15,10,15,10">
+                                                    <Grid ColumnDefinitions="*, Auto">
+                                                        <Label Text="{Binding Periodo}" 
+                                                            TextColor="#333" 
+                                                            FontAttributes="Bold" 
+                                                            FontSize="16"
+                                                            VerticalOptions="Center"
+                                                            TextTransform="Uppercase"
+                                                            FontFamily="PoppinsBold"/>
+                                                    </Grid>
+                                                    <Grid Grid.Row="1" ColumnDefinitions="*, *, *" VerticalOptions="Center">
+                                                        <VerticalStackLayout Spacing="0" VerticalOptions="Center">
+                                                            <Label Text="{Binding LibriLetti}" 
+                                                                FontSize="28" 
+                                                                FontAttributes="Bold" 
+                                                                TextColor="#333"
+                                                                HorizontalOptions="Center"/>
+                                                            <Label Text="Libri" 
+                                                                FontSize="11" 
+                                                                TextColor="#999" 
+                                                                TextTransform="Uppercase" 
+                                                                HorizontalOptions="Center"/>
+                                                        </VerticalStackLayout>
+
+                                                        <VerticalStackLayout Grid.Column="1" Spacing="0" VerticalOptions="Center">
+                                                            <Label Text="{Binding PagineLette}" 
+                                                                FontSize="28" 
+                                                                FontAttributes="Bold" 
+                                                                TextColor="#333"
+                                                                HorizontalOptions="Center"/>
+                                                            <Label Text="Pagine" 
+                                                                FontSize="11" 
+                                                                TextColor="#999" 
+                                                                TextTransform="Uppercase" 
+                                                                HorizontalOptions="Center"/>
+                                                        </VerticalStackLayout>
+
+                                                        <VerticalStackLayout Grid.Column="2" Spacing="0" VerticalOptions="Center">
+                                                            <Label Text="{Binding RecensioniFatte}" 
+                                                                FontSize="28" 
+                                                                FontAttributes="Bold" 
+                                                                TextColor="#333"
+                                                                HorizontalOptions="Center"/>
+                                                            <Label Text="Review" 
+                                                                FontSize="11" 
+                                                                TextColor="#999" 
+                                                                TextTransform="Uppercase" 
+                                                                HorizontalOptions="Center"/>
+                                                        </VerticalStackLayout>
+                                                    </Grid>
+                                                </Grid>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </Border>       
+    </Grid>
+</ContentPage>

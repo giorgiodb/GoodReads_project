@@ -1,0 +1,991 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:GoodReads.Models"
+             xmlns:views="clr-namespace:GoodReads.Views"
+             x:DataType="views:ReviewsPage"
+             x:Class="GoodReads.Views.ReviewsPage"
+             Title="Le tue Recensioni"
+             BackgroundColor="#CDE4D0" 
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <Grid Grid.Row="0" 
+              BackgroundColor="White" 
+              HeightRequest="100" 
+              Padding="20,0" 
+              ColumnDefinitions="*, Auto">
+            <HorizontalStackLayout Grid.Column="0" Spacing="25" VerticalOptions="Center">
+                <Label x:Name="BackArrow" 
+                       Text="&#xf060;" 
+                       FontFamily="FontAwesome" 
+                       FontSize="35" 
+                       TextColor="Black" 
+                       VerticalOptions="Center">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBackClicked"/>
+                        <PointerGestureRecognizer PointerEntered="OnBackHoverEnter" 
+                                                  PointerExited="OnBackHoverExit" />
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <Label VerticalOptions="Center">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="ciao" 
+                                  FontSize="40" 
+                                  TextColor="Black" 
+                                  FontFamily="PoppinsThin" />
+                            <Span Text="Ospite" 
+                                  x:Name="UsernameLabel" 
+                                  FontSize="40" 
+                                  TextColor="Black" 
+                                  FontAttributes="Bold" 
+                                  FontFamily="PoppinsRegular"/>
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+
+            </HorizontalStackLayout>
+            <Label Grid.Column="1" 
+                   x:Name="BtnLogout" 
+                   Text="Logout" 
+                   FontFamily="PoppinsRegular" 
+                   FontSize="35" 
+                   TextColor="Black" 
+                   VerticalOptions="Center">
+
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnLogoutClicked"/>
+                    <PointerGestureRecognizer PointerEntered="OnLogoutHoverEnter" 
+                                              PointerExited="OnLogoutHoverExit" />
+                </Label.GestureRecognizers>
+            </Label>
+        </Grid>
+
+
+        <Border Grid.Row="1" 
+                StrokeShape="RoundRectangle 0,0,0,0" 
+                StrokeThickness="0" 
+                BackgroundColor="#D87D38" 
+                Padding="20" 
+                Margin="0" 
+                VerticalOptions="FillAndExpand">
+
+            <Grid RowDefinitions="Auto, *">
+                <Grid Grid.Row="0" ColumnDefinitions="Auto, *" Margin="0,0,0,20">
+                    <Label Grid.Column="0" VerticalOptions="Center">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="recensioni" 
+                                      FontSize="40" 
+                                      TextColor="White" 
+                                      FontFamily="PoppinsThin"/>
+                                <Span Text="Libri" 
+                                      FontSize="40" 
+                                      TextColor="White" 
+                                      FontFamily="PoppinsRegular"/>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+
+                    <Border x:Name="BtnWriteReview"
+                            Grid.Column="1" 
+                            BackgroundColor="White" 
+                            StrokeShape="RoundRectangle 10" 
+                            StrokeThickness="0" 
+                            Padding="15,0" 
+                            HeightRequest="45" 
+                            HorizontalOptions="End" 
+                            VerticalOptions="Center">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnOpenWriteModalClicked"/>
+                            <PointerGestureRecognizer PointerEntered="OnWriteHoverEnter" 
+                                                      PointerExited="OnWriteHoverExit"/>
+                        </Border.GestureRecognizers>
+                        
+                        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                            <Label x:Name="LblWriteReview"
+                                   Text="Scrivi Recensione" 
+                                   TextColor="Gray" 
+                                   FontFamily="PoppinsRegular" 
+                                   FontAttributes="Bold" 
+                                   VerticalOptions="Center"/>
+                            <Label x:Name="LblWriteIcon"
+                                   Text="&#xf044;" 
+                                   FontFamily="FontAwesome" 
+                                   TextColor="Gray" 
+                                   FontSize="18"/> 
+                        </HorizontalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Border Grid.Row="1" 
+                    BackgroundColor="White" 
+                    StrokeShape="RoundRectangle 20" 
+                    StrokeThickness="0" 
+                    Padding="30"> 
+
+                    <Grid RowDefinitions="Auto, *">
+                        <Grid Grid.Row="0" ColumnDefinitions="Auto, *" Margin="0,0,0,20">
+                            <Border Grid.Column="0"
+                                    BackgroundColor="#F3F3F3"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 20"
+                                    HeightRequest="45"
+                                    WidthRequest="260"
+                                    HorizontalOptions="Start"
+                                    Padding="4">
+                                
+                                <Grid ColumnDefinitions="*, *">
+                                    <Border x:Name="TabAll"
+                                            BackgroundColor="White" 
+                                            StrokeShape="RoundRectangle 16"
+                                            StrokeThickness="0">
+
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnTabAllClicked"/>
+                                        </Border.GestureRecognizers>
+
+                                        <Label x:Name="LblTabAll" 
+                                               Text="Tutte" 
+                                               TextColor="Black" 
+                                               FontAttributes="Bold" 
+                                               HorizontalOptions="Center" 
+                                               VerticalOptions="Center"
+                                               FontFamily="PoppinsRegular"/>
+                                    </Border>
+                                    <Border Grid.Column="1"
+                                            x:Name="TabMine"
+                                            BackgroundColor="Transparent" 
+                                            StrokeShape="RoundRectangle 16"
+                                            StrokeThickness="0">
+
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnTabMineClicked"/>
+                                        </Border.GestureRecognizers>
+
+                                        <Label x:Name="LblTabMine" 
+                                               Text="Le Mie" 
+                                               TextColor="Gray" 
+                                               HorizontalOptions="Center" 
+                                               VerticalOptions="Center"
+                                               FontFamily="PoppinsRegular"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <Border Grid.Column="1" 
+                                    Stroke="#E0E0E0" 
+                                    StrokeThickness="1" 
+                                    StrokeShape="RoundRectangle 20" 
+                                    HeightRequest="45" 
+                                    WidthRequest="250"
+                                    HorizontalOptions="End"
+                                    Padding="15,0"
+                                    BackgroundColor="White">
+                                
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <Entry x:Name="SearchBar" 
+                                        Placeholder="Cerca recensione..." 
+                                        PlaceholderColor="Gray" 
+                                        TextColor="Black"
+                                        FontSize="14"
+                                        TextChanged="OnSearchBarTextChanged"
+                                        VerticalOptions="Center"/>
+                                    
+                                    <Label Grid.Column="1" 
+                                        Text="&#xf002;" 
+                                        FontFamily="FontAwesome" 
+                                        TextColor="#D87D38" 
+                                        VerticalOptions="Center" 
+                                        FontSize="16"
+                                        Margin="5,0,0,0"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+
+                        <CollectionView Grid.Row="1" ItemsSource="{Binding RecensioniList}">
+                            <CollectionView.EmptyView>
+                                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="10">
+                                    <Label Text="Nessuna recensione trovata." 
+                                           TextColor="Gray" 
+                                           FontSize="25" 
+                                           HorizontalOptions="Center"/>
+                                    <Label Text="Clicca sul tasto in alto per iniziare!" 
+                                           TextColor="#FFB74D" 
+                                           FontSize="25" 
+                                           HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+                            </CollectionView.EmptyView>
+
+                            <CollectionView.ItemsLayout>
+                                <GridItemsLayout Orientation="Vertical" 
+                                                 Span="2" 
+                                                 HorizontalItemSpacing="20" 
+                                                 VerticalItemSpacing="20"/>
+                            </CollectionView.ItemsLayout>
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:ReviewsUtente">
+                                    <Border BackgroundColor="#FFF3E0" 
+                                            StrokeShape="RoundRectangle 15" 
+                                            StrokeThickness="0"
+                                            Padding="20"
+                                            MinimumHeightRequest="280" 
+                                            Margin="0,0,0,15">
+                                        
+                                        <Grid RowDefinitions="Auto, Auto, Auto,  *, Auto" ColumnDefinitions="*, Auto" RowSpacing="5"> 
+                                            
+                                            <Label Grid.Row="0"
+                                                   Grid.Column="0"
+                                                   Text="{Binding Username}" 
+                                                   FontSize="20"
+                                                   TextColor="Black" 
+                                                   FontFamily="PoppinsRegular"
+                                                   FontAttributes="Bold"
+                                                   Margin="0,0,0,10"/>
+
+                                            <HorizontalStackLayout Grid.Row="0" 
+                                                                   Grid.Column="1" 
+                                                                   IsVisible="{Binding IsMine}" 
+                                                                   Spacing="8">
+                                                <Border BackgroundColor="#FFE0B2" 
+                                                        StrokeShape="RoundRectangle 8" 
+                                                        StrokeThickness="0" 
+                                                        Stroke="Transparent" 
+                                                        HeightRequest="32" 
+                                                        WidthRequest="32">
+
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer Tapped="OnEditReviewClicked" 
+                                                                              CommandParameter="{Binding .}"/>
+                                                        <PointerGestureRecognizer PointerEntered="OnEditHoverEnter" 
+                                                                                  PointerExited="OnEditHoverExit"/>
+                                                    </Border.GestureRecognizers>
+                                                    
+                                                    <Label Text="&#xf040;" 
+                                                           FontFamily="FontAwesome" 
+                                                           TextColor="#E65100" 
+                                                           HorizontalOptions="Center" 
+                                                           VerticalOptions="Center"/>
+                                                </Border>
+
+                                                <Border BackgroundColor="#FFCCBC" 
+                                                        StrokeShape="RoundRectangle 8" 
+                                                        StrokeThickness="0" 
+                                                        Stroke="Transparent" 
+                                                        HeightRequest="32" 
+                                                        WidthRequest="32">
+
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer Tapped="OnDeleteReviewClicked" 
+                                                                              CommandParameter="{Binding .}"/>
+                                                        <PointerGestureRecognizer PointerEntered="OnDeleteHoverEnter" 
+                                                                                  PointerExited="OnDeleteHoverExit"/>
+                                                    </Border.GestureRecognizers>
+
+                                                    <Label Text="&#xf1f8;" 
+                                                           FontFamily="FontAwesome" 
+                                                           TextColor="#D32F2F" 
+                                                           HorizontalOptions="Center" 
+                                                           VerticalOptions="Center"/>
+                                                </Border>
+                                            </HorizontalStackLayout>
+
+                                            <Label Grid.Row="1" 
+                                                   Grid.Column="0" 
+                                                   Text="{Binding TitoloLibro}" 
+                                                   FontSize="18" 
+                                                   FontAttributes="Bold" 
+                                                   TextColor="#E65100" 
+                                                   FontFamily="PoppinsRegular" 
+                                                   LineBreakMode="TailTruncation"/>
+
+                                            <Label Grid.Row="2" 
+                                                   Grid.Column="0" 
+                                                   Grid.ColumnSpan="2" 
+                                                   Text="{Binding AutoreLibro}" 
+                                                   FontSize="14" 
+                                                   TextColor="Gray" 
+                                                   FontAttributes="Italic" 
+                                                   Margin="0,0,0,5"/>
+
+                                            <Label Grid.Row="3" 
+                                                   Grid.Column="0" 
+                                                   Grid.ColumnSpan="2"
+                                                   Text="{Binding Testo}" 
+                                                   FontSize="14" 
+                                                   TextColor="#424242" 
+                                                   VerticalOptions="Start"/>
+
+                                            <Border Grid.Row="4" 
+                                                    Grid.Column="0" 
+                                                    Grid.ColumnSpan="2" 
+                                                    BackgroundColor="#FFE0B2" 
+                                                    StrokeShape="RoundRectangle 10" 
+                                                    StrokeThickness="0" 
+                                                    Padding="10" 
+                                                    Margin="0,15,0,0" 
+                                                    VerticalOptions="End">
+
+                                                <Grid ColumnDefinitions="*, *, *">
+                                                    <VerticalStackLayout Grid.Column="0">
+                                                        <Label Text="Scrittura" 
+                                                               FontSize="10" 
+                                                               TextColor="#E65100"
+                                                               HorizontalOptions="Center"/>
+                                                        <Label Text="{Binding StelleScrittura}" 
+                                                               FontSize="14" 
+                                                               TextColor="#F57C00" 
+                                                               HorizontalOptions="Center"/>
+                                                    </VerticalStackLayout>
+                                                    <VerticalStackLayout Grid.Column="1">
+                                                        <Label Text="Trama" 
+                                                               FontSize="10" 
+                                                               TextColor="#E65100" 
+                                                               HorizontalOptions="Center"/>
+                                                        <Label Text="{Binding StelleTrama}" 
+                                                               FontSize="14" 
+                                                               TextColor="#F57C00" 
+                                                               HorizontalOptions="Center"/>
+                                                    </VerticalStackLayout>
+                                                    <VerticalStackLayout Grid.Column="2">
+                                                        <Label Text="Originalità" 
+                                                               FontSize="10" 
+                                                               TextColor="#E65100"
+                                                               HorizontalOptions="Center"/>
+                                                        <Label Text="{Binding StelleOriginalita}" 
+                                                               FontSize="14" 
+                                                               TextColor="#F57C00" 
+                                                               HorizontalOptions="Center"/>
+                                                    </VerticalStackLayout>
+                                                </Grid>
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+
+        <Grid x:Name="WriteReviewModal" 
+              Grid.Row="0" 
+              Grid.RowSpan="2" 
+              BackgroundColor="#99000000" 
+              IsVisible="False" 
+              ZIndex="1000">
+
+            <Border BackgroundColor="White" 
+                    StrokeShape="RoundRectangle 20" 
+                    WidthRequest="500" 
+                    HorizontalOptions="Center" 
+                    VerticalOptions="Center" 
+                    Padding="30">
+
+                <VerticalStackLayout Spacing="15">
+                    <Label x:Name="LblModalTitle" 
+                           Text="Nuova Recensione" 
+                           FontSize="24" 
+                           FontFamily="PoppinRegular" 
+                           FontAttributes="Bold" 
+                           TextColor="#E65100" 
+                           HorizontalOptions="Center" 
+                           Margin="0,0,0,20"/>
+
+                    <Grid RowDefinitions="Auto, Auto">
+                        <Border x:Name="ContainerSearchBook"
+                                Stroke="#FFB74D"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 5"
+                                HeightRequest="45"
+                                Padding="0"
+                                BackgroundColor="White">
+                            
+                            <Grid ColumnDefinitions="*, 50" ColumnSpacing="0">
+
+                                <Entry x:Name="SearchBarLibro" 
+                                    Grid.Column="0"
+                                    Placeholder="Cerca il libro per riempire i campi.." 
+                                    PlaceholderColor="Gray" 
+                                    TextColor="Black" 
+                                    FontSize="14" 
+                                    FontFamily="PoppinsRegular" 
+                                    VerticalOptions="Center" 
+                                    BackgroundColor="Transparent"
+                                    Margin="10,0,0,0"/>
+
+                                <Border x:Name="BtnSearch"
+                                        Grid.Column="1"
+                                        BackgroundColor="#FFB74D"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 0,5,5,0"
+                                        Padding="0">
+
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnSearchBookPressed"/>
+                                        <PointerGestureRecognizer PointerEntered="OnSearchHoverEnter"
+                                                                  PointerExited="OnSearchHoverExit"/>
+                                    </Border.GestureRecognizers>
+
+                                    <Label Text="&#xf002;" 
+                                        FontFamily="FontAwesome" 
+                                        TextColor="White" 
+                                        FontSize="18" 
+                                        HorizontalOptions="Center" 
+                                        VerticalOptions="Center"/>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <Border Stroke="#FFB74D" 
+                            StrokeThickness="1" 
+                            StrokeShape="RoundRectangle 5" 
+                            Padding="10,0" 
+                            HeightRequest="45" 
+                            BackgroundColor="#F5F5F5">
+                        <Entry x:Name="EntryTitolo" 
+                               Placeholder="Titolo del libro" 
+                               PlaceholderColor="Gray" 
+                               TextColor="Black" 
+                               FontFamily="PoppinRegular" 
+                               IsReadOnly="True"/>
+                    </Border>
+
+                    <Border Stroke="#FFB74D" 
+                            StrokeThickness="1" 
+                            StrokeShape="RoundRectangle 5" 
+                            Padding="10,0" 
+                            HeightRequest="45" 
+                            BackgroundColor="#F5F5F5">
+                        <Entry x:Name="EntryAutore" 
+                               Placeholder="Autore del libro" 
+                               PlaceholderColor="Gray" 
+                               TextColor="Black" 
+                               FontFamily="PoppinRegular" 
+                               IsReadOnly="True"/>
+                    </Border>
+
+                    <Border Stroke="#FFB74D" 
+                            StrokeThickness="1" 
+                            StrokeShape="RoundRectangle 5" 
+                            Padding="10" 
+                            HeightRequest="150">
+                        <Grid>
+                            <Editor x:Name="EditorTesto" 
+                                    Placeholder="Scrivi qui cosa ne pensi..." 
+                                    PlaceholderColor="Gray" 
+                                    TextColor="Black" 
+                                    AutoSize="TextChanges"
+                                    MaxLength="400"
+                                    FontFamily="PoppinRegular"
+                                    TextChanged="OnEditorTextChanged"/>
+                            
+                            <Label x:Name="LblCountChar" 
+                                   Text="0/400" 
+                                   FontSize="12" 
+                                   TextColor="Gray" 
+                                   HorizontalOptions="End" 
+                                   VerticalOptions="End" 
+                                   Margin="0,0,0,-5"/>
+                        </Grid>
+                    </Border>
+
+                    <Grid RowDefinitions="Auto, Auto, Auto" 
+                          ColumnDefinitions="120, 60, Auto" 
+                          RowSpacing="15" Margin="0,10,0,0">
+                        <Label Grid.Row="0" 
+                               Grid.Column="0" 
+                               Text="Scrittura" 
+                               VerticalOptions="Center" 
+                               TextColor="Gray" 
+                               FontSize="16" 
+                               FontFamily="PoppinRegular"/>
+                        <Border Grid.Row="0"
+                                Grid.Column="1" 
+                                Stroke="#FFB74D" 
+                                StrokeThickness="1" 
+                                StrokeShape="RoundRectangle 5" 
+                                HeightRequest="35">
+                            <Entry x:Name="EntryVotoScrittura" 
+                                   Keyboard="Numeric" 
+                                   MaxLength="1" 
+                                   Text="3" 
+                                   HorizontalTextAlignment="Center" 
+                                   TextColor="#E65100" 
+                                   FontAttributes="Bold"/>
+                        </Border>
+                        <Label Grid.Row="0" 
+                               Grid.Column="2" 
+                               Text="/ 5" 
+                               VerticalOptions="Center" 
+                               TextColor="Gray" 
+                               Margin="10,0,0,0"/>
+
+
+                        <Label Grid.Row="1" 
+                               Grid.Column="0" 
+                               Text="Trama" 
+                               VerticalOptions="Center"
+                               TextColor="Gray" 
+                               FontSize="16" 
+                               FontFamily="PoppinRegular"/>
+                        <Border Grid.Row="1" 
+                                Grid.Column="1" 
+                                Stroke="#FFB74D" 
+                                StrokeThickness="1" 
+                                StrokeShape="RoundRectangle 5" 
+                                HeightRequest="35">
+                            <Entry x:Name="EntryVotoTrama" 
+                                   Keyboard="Numeric" 
+                                   MaxLength="1" 
+                                   Text="3" 
+                                   HorizontalTextAlignment="Center" 
+                                   TextColor="#E65100" 
+                                   FontAttributes="Bold"/>
+                        </Border>
+                        <Label Grid.Row="1" 
+                               Grid.Column="2" 
+                               Text="/ 5" 
+                               VerticalOptions="Center" 
+                               TextColor="Gray" 
+                               Margin="10,0,0,0"/>
+
+
+                        <Label Grid.Row="2" 
+                               Grid.Column="0" 
+                               Text="Originalità" 
+                               VerticalOptions="Center" 
+                               TextColor="Gray" 
+                               FontSize="16" 
+                               FontFamily="PoppinRegular"/>
+                        <Border Grid.Row="2" 
+                                Grid.Column="1" 
+                                Stroke="#FFB74D" 
+                                StrokeThickness="1" 
+                                StrokeShape="RoundRectangle 5" 
+                                HeightRequest="35">
+                            <Entry x:Name="EntryVotoOriginalita" 
+                                   Keyboard="Numeric" 
+                                   MaxLength="1" 
+                                   Text="3" 
+                                   HorizontalTextAlignment="Center" 
+                                   TextColor="#E65100" 
+                                   FontAttributes="Bold"/>
+                        </Border>
+                        <Label Grid.Row="2" 
+                               Grid.Column="2" 
+                               Text="/ 5" 
+                               VerticalOptions="Center" 
+                               TextColor="Gray" 
+                               Margin="10,0,0,0"/>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" 
+                          ColumnSpacing="20" 
+                          Margin="0,20,0,0" 
+                          VerticalOptions="EndAndExpand">
+                        <Border Grid.Column="0" 
+                                BackgroundColor="#F0F0F0" 
+                                StrokeShape="RoundRectangle 10" 
+                                HeightRequest="45" 
+                                StrokeThickness="0">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnCloseWriteModalClicked"/>
+                                <PointerGestureRecognizer PointerEntered="OnCancelModalButtonHoverEnter" 
+                                                          PointerExited="OnCancelModalButtonHoverExit"/>
+                            </Border.GestureRecognizers>
+
+                            <Label Text="Annulla" 
+                                   TextColor="Black" 
+                                   VerticalOptions="Center" 
+                                   HorizontalOptions="Center"/>
+                        </Border>
+
+                        <Border Grid.Column="1" 
+                                BackgroundColor="#FFB74D"
+                                StrokeShape="RoundRectangle 10" 
+                                HeightRequest="45" 
+                                StrokeThickness="0">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnPublishReviewClicked"/>
+                                <PointerGestureRecognizer PointerEntered="OnPubEditModalButtonHoverEnter"
+                                                          PointerExited="OnPubEditModalButtonHoverExit"/>
+                            </Border.GestureRecognizers>
+                            <Label x:Name="LblBtnAction" 
+                                   Text="Pubblica" 
+                                   TextColor="White" 
+                                   FontAttributes="Bold" 
+                                   VerticalOptions="Center" 
+                                   HorizontalOptions="Center"/>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+
+        <Grid x:Name="SearchBookModal" 
+            Grid.Row="0" 
+            Grid.RowSpan="2" 
+            BackgroundColor="#80000000" 
+            IsVisible="False" 
+            ZIndex="2000">
+
+            <Border BackgroundColor="White" 
+                    StrokeShape="RoundRectangle 20" 
+                    WidthRequest="1500" 
+                    HeightRequest="800" 
+                    HorizontalOptions="Center" 
+                    VerticalOptions="Center" 
+                    Padding="20">
+                
+                <Grid RowDefinitions="Auto, *">
+                    <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,0,0,15">
+                        <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                            <Label Text="Seleziona il libro" 
+                                FontSize="24" 
+                                FontAttributes="Bold" 
+                                TextColor="#E65100"
+                                FontFamily="PoppinsRegular"/>
+                            
+                            <Label x:Name="LblTextResult" 
+                                Text="Risultati per: ..." 
+                                FontSize="14" 
+                                TextColor="Gray"
+                                FontFamily="PoppinsRegular"/>
+                        </VerticalStackLayout>
+                        
+                        <Label x:Name="BtnCloseModal"
+                               Grid.Column="1" 
+                               Text="&#xf00d;" 
+                               FontFamily="FontAwesome" 
+                               FontSize="24" 
+                               TextColor="Gray" 
+                               VerticalOptions="Start">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnCloseSearchModalClicked"/>
+                                <PointerGestureRecognizer PointerEntered="OnCloseModalSearchHoverEnter"
+                                                          PointerExited="OnCloseModalSearchHoverExit"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
+
+                    <CollectionView x:Name="ListBookSearch" 
+                                    Grid.Row="1" 
+                                    SelectionMode="None">
+                        
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical" 
+                                            Span="7" 
+                                            HorizontalItemSpacing="10" 
+                                            VerticalItemSpacing="15"/>
+                        </CollectionView.ItemsLayout>
+                        
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:LibroUtente">
+                                <Border StrokeThickness="0" 
+                                        BackgroundColor="Transparent" 
+                                        Padding="0">
+
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnBookItemTapped"
+                                                              CommandParameter="{Binding .}"/>
+                                    </Border.GestureRecognizers>
+
+                                    <Grid RowDefinitions="230, 80" RowSpacing="5">
+                                        
+                                        <Border Grid.Row="0" 
+                                                StrokeShape="RoundRectangle 10" 
+                                                StrokeThickness="0" 
+                                                BackgroundColor="#F0F0F0">
+                                            <Image Source="{Binding Immagine}" 
+                                                Aspect="AspectFill"/>
+                                        </Border>
+
+                                        <VerticalStackLayout Grid.Row="1" 
+                                                             Spacing="0" 
+                                                             HorizontalOptions="Start" 
+                                                             MaximumWidthRequest="160">
+                                            <Label Text="{Binding Titolo}" 
+                                                FontAttributes="Bold" 
+                                                FontSize="15" 
+                                                TextColor="Black" 
+                                                LineBreakMode="TailTruncation" 
+                                                MaxLines="2"/>
+                                                
+                                            <Label Text="{Binding Autore}" 
+                                                FontSize="13" 
+                                                TextColor="Gray" 
+                                                LineBreakMode="TailTruncation" 
+                                                MaxLines="1"/>
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Grid>
+            </Border>
+        </Grid>
+
+
+        <Grid x:Name="ErrorInputOverlay"
+              Grid.Row="0"
+              Grid.RowSpan="2"
+              BackgroundColor="#99000000"
+              IsVisible="False"
+              ZIndex="2002"> 
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 20"
+                    WidthRequest="350"
+                    HeightRequest="250" 
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Padding="30">
+            
+                <VerticalStackLayout Spacing="10" VerticalOptions="Center">
+                    <Label Text="Errore"
+                           FontSize="28"
+                           FontFamily="PoppinsRegular"
+                           FontAttributes="Bold"
+                           TextColor="#D32F2F" 
+                           HorizontalOptions="Center"/>
+
+                    <Label Text="Titolo, Autore e Recensione sono obbligatori."
+                           FontSize="16"
+                           TextColor="Gray"
+                           FontFamily="PoppinsRegular"
+                           HorizontalTextAlignment="Center"
+                           HorizontalOptions="Center"
+                           Margin="0,0,0,10"/>
+
+                    <Border x:Name="BtnErrorDati"
+                            BackgroundColor="#E65100"
+                            StrokeShape="RoundRectangle 10"
+                            HeightRequest="45"
+                            WidthRequest="150"
+                            HorizontalOptions="Center"
+                            StrokeThickness="0">
+                        
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCloseErrorOverlayClicked"/>
+                            <PointerGestureRecognizer PointerEntered="OnErrorInputModalHoverEnter" 
+                                                      PointerExited="OnErrorInputModalHoverExit"/>
+                        </Border.GestureRecognizers>
+
+                        <Label Text="Riprova" 
+                               TextColor="White" 
+                               VerticalOptions="Center" 
+                               HorizontalOptions="Center" 
+                               FontAttributes="Bold" 
+                               FontFamily="PoppinsRegular"/>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+
+        <Grid x:Name="ErrorVotesOverlay"
+              Grid.Row="0"
+              Grid.RowSpan="2"
+              BackgroundColor="#99000000"
+              IsVisible="False"
+              ZIndex="2003"> 
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 20"
+                    WidthRequest="350"
+                    HeightRequest="250" 
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Padding="30">
+            
+                <VerticalStackLayout Spacing="10" VerticalOptions="Center">
+                    
+                    <Label Text="Attenzione"
+                        FontSize="28"
+                        FontFamily="PoppinsRegular"
+                        FontAttributes="Bold"
+                        TextColor="#EF6C00" 
+                        HorizontalOptions="Center"/>
+
+                    <Label Text="I voti devono essere numeri compresi tra 0 e 5."
+                        FontSize="16"
+                        TextColor="Gray"
+                        FontFamily="PoppinsRegular"
+                        HorizontalTextAlignment="Center"
+                        HorizontalOptions="Center"
+                        Margin="0,0,0,10"/>
+
+                    <Border x:Name="BtnErrorVote"
+                            BackgroundColor="#EF6C00"
+                            StrokeShape="RoundRectangle 10"
+                            HeightRequest="45"
+                            WidthRequest="150"
+                            HorizontalOptions="Center"
+                            StrokeThickness="0">
+                        
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCloseErrorVotesOverlayClicked"/>
+                            <PointerGestureRecognizer PointerEntered="OnErrorVoteModalHoverEnter" 
+                                                      PointerExited="OnErrorVoteModalHoverExit"/>
+                        </Border.GestureRecognizers>
+
+                        <Label Text="Capito" 
+                               TextColor="White" 
+                               VerticalOptions="Center" 
+                               HorizontalOptions="Center" 
+                               FontAttributes="Bold" 
+                               FontFamily="PoppinsRegular"/>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+
+        <Grid x:Name="DeleteConfirmationOverlay"
+              Grid.Row="0"
+              Grid.RowSpan="2"
+              BackgroundColor="#99000000"
+              IsVisible="False"
+              ZIndex="2005">
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 20"
+                    WidthRequest="350"
+                    HeightRequest="250" 
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Padding="30">
+            
+                <VerticalStackLayout Spacing="15" VerticalOptions="Center">
+                    
+                    <Label Text="Elimina Recensione"
+                        FontSize="24"
+                        FontFamily="PoppinsRegular"
+                        FontAttributes="Bold"
+                        TextColor="#D32F2F" 
+                        HorizontalOptions="Center"/>
+
+                    <Label Text="Sei sicuro di voler eliminare questa recensione? L'azione è irreversibile."
+                        FontSize="15"
+                        TextColor="Gray"
+                        FontFamily="PoppinsRegular"
+                        HorizontalTextAlignment="Center"
+                        HorizontalOptions="Center"/>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="15" Margin="0,10,0,0">
+                        
+                        <Border Grid.Column="0"
+                                BackgroundColor="#F0F0F0"
+                                StrokeShape="RoundRectangle 10"
+                                HeightRequest="45"
+                                StrokeThickness="0">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnCancelDeleteOverlayClicked"/>
+                                <PointerGestureRecognizer PointerEntered="OnCnancelDelateModalHoverEnter" 
+                                                          PointerExited="OnCnancelDelateModalHoverExit"/>
+                            </Border.GestureRecognizers>
+                            <Label Text="No" 
+                                TextColor="Black" 
+                                VerticalOptions="Center" 
+                                HorizontalOptions="Center" 
+                                FontFamily="PoppinsRegular"/>
+                        </Border>
+
+                        <Border Grid.Column="1"
+                                BackgroundColor="#D32F2F"
+                                StrokeShape="RoundRectangle 10"
+                                HeightRequest="45"
+                                StrokeThickness="0">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnConfirmDeleteOverlayClicked"/>
+                                <PointerGestureRecognizer PointerEntered="OnConfirmDeleteModalHoverEnter" 
+                                                          PointerExited="OnConfirmDelateModalHoverExit"/>
+                            </Border.GestureRecognizers>
+                            <Label Text="Sì, elimina" 
+                                TextColor="White" 
+                                VerticalOptions="Center" 
+                                HorizontalOptions="Center" 
+                                FontAttributes="Bold" 
+                                FontFamily="PoppinsRegular"/>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+
+        <Grid x:Name="NoResultsOverlay"
+              Grid.Row="0"
+              Grid.RowSpan="2"
+              BackgroundColor="#99000000"
+              IsVisible="False"
+              ZIndex="1001"> 
+
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 20"
+                    WidthRequest="350"
+                    HeightRequest="300"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Padding="30">
+            
+                <VerticalStackLayout Spacing="15" VerticalOptions="Center">
+                    <Label Text="&#xf119;" 
+                           FontFamily="FontAwesome"
+                           FontSize="60"
+                           TextColor="#D9702F"
+                           HorizontalOptions="Center"/>
+
+                    <Label Text="Ops!"
+                            FontSize="26"
+                            FontFamily="PoppinsRegular"
+                            FontAttributes="Bold"
+                            TextColor="Black"
+                            HorizontalOptions="Center"/>
+
+                    <Label Text="Non abbiamo trovato nessun libro con questo titolo."
+                           FontSize="16"
+                           TextColor="Gray"
+                           FontFamily="PoppinsRegular"
+                           HorizontalTextAlignment="Center"
+                           HorizontalOptions="Center"/>
+
+                    <Border x:Name="BtnTryAgainSearch"
+                            BackgroundColor="#D9702F"
+                            StrokeShape="RoundRectangle 10"
+                            HeightRequest="45"
+                            WidthRequest="150"
+                            HorizontalOptions="Center"
+                            Margin="0,15,0,0"
+                            StrokeThickness="0">
+                        
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCloseNoResultsClicked"/>
+                            <PointerGestureRecognizer PointerEntered="OnErrorSearchHoverEnter" 
+                                                      PointerExited="OnErrorSearchHoverExit"/>
+                        </Border.GestureRecognizers>
+
+                        <Label Text="Riprova" 
+                            TextColor="White" 
+                            VerticalOptions="Center" 
+                            HorizontalOptions="Center" 
+                            FontAttributes="Bold" 
+                            FontFamily="PoppinsRegular"/>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,73 @@
+is_global = true
+build_property.EnableAotAnalyzer = 
+build_property.EnableSingleFileAnalyzer = 
+build_property.EnableTrimAnalyzer = false
+build_property.IncludeAllContentForSelfExtract = 
+build_property.TargetFramework = net9.0-ios
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = false
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = GoodReads
+build_property.ProjectDir = /Users/giorgiodibartolo/Desktop/GoodReads_project/GoodReads/GoodReads/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[/Users/giorgiodibartolo/Desktop/GoodReads_project/GoodReads/GoodReads/App.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = GoodReads.App.xaml
+build_metadata.AdditionalFiles.TargetPath = App.xaml
+build_metadata.AdditionalFiles.RelativePath = App.xaml
+
+[/Users/giorgiodibartolo/Desktop/GoodReads_project/GoodReads/GoodReads/AppShell.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = GoodReads.AppShell.xaml
+build_metadata.AdditionalFiles.TargetPath = AppShell.xaml
+build_metadata.AdditionalFiles.RelativePath = AppShell.xaml
+
+[/Users/giorgiodibartolo/Desktop/GoodReads_project/GoodReads/GoodReads/_project/Views/HomePage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = GoodReads._project.Views.HomePage.xaml
+build_metadata.AdditionalFiles.TargetPath = _project/Views/HomePage.xaml
+build_metadata.AdditionalFiles.RelativePath = _project/Views/HomePage.xaml
+
+[/Users/giorgiodibartolo/Desktop/GoodReads_project/GoodReads/GoodReads/_project/Views/LibraryPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = GoodReads._project.Views.LibraryPage.xaml
+build_metadata.AdditionalFiles.TargetPath = _project/Views/LibraryPage.xaml
+build_metadata.AdditionalFiles.RelativePath = _project/Views/LibraryPage.xaml
+
+[/Users/giorgiodibartolo/Desktop/GoodReads_project/GoodReads/GoodReads/_project/Views/LoginPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = GoodReads._project.Views.LoginPage.xaml
+build_metadata.AdditionalFiles.TargetPath = _project/Views/LoginPage.xaml
+build_metadata.AdditionalFiles.RelativePath = _project/Views/LoginPage.xaml
+
+[/Users/giorgiodibartolo/Desktop/GoodReads_project/GoodReads/GoodReads/_project/Views/PerfectBookPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = GoodReads._project.Views.PerfectBookPage.xaml
+build_metadata.AdditionalFiles.TargetPath = _project/Views/PerfectBookPage.xaml
+build_metadata.AdditionalFiles.RelativePath = _project/Views/PerfectBookPage.xaml
+
+[/Users/giorgiodibartolo/Desktop/GoodReads_project/GoodReads/GoodReads/_project/Views/RegisterPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = GoodReads._project.Views.RegisterPage.xaml
+build_metadata.AdditionalFiles.TargetPath = _project/Views/RegisterPage.xaml
+build_metadata.AdditionalFiles.RelativePath = _project/Views/RegisterPage.xaml
+
+[/Users/giorgiodibartolo/Desktop/GoodReads_project/GoodReads/GoodReads/_project/Views/ReviewsPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = GoodReads._project.Views.ReviewsPage.xaml
+build_metadata.AdditionalFiles.TargetPath = _project/Views/ReviewsPage.xaml
+build_metadata.AdditionalFiles.RelativePath = _project/Views/ReviewsPage.xaml
+
+[/Users/giorgiodibartolo/Desktop/GoodReads_project/GoodReads/GoodReads/_project/Views/StatsPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = GoodReads._project.Views.StatsPage.xaml
+build_metadata.AdditionalFiles.TargetPath = _project/Views/StatsPage.xaml
+build_metadata.AdditionalFiles.RelativePath = _project/Views/StatsPage.xaml

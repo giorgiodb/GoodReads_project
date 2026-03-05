@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GoodReads.Views.HomePage"
+             BackgroundColor="#CDE4D0" 
+             Title="Home"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <Grid Grid.Row="0" 
+              BackgroundColor="White" 
+              HeightRequest="100" 
+              Padding="50,0" 
+              ColumnDefinitions="*, Auto">
+            
+            <Label Grid.Column="0" VerticalOptions="Center">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="ciao" 
+                              FontSize="40" 
+                              TextColor="Black" 
+                              FontFamily="PoppinsThin" />
+                        <Span x:Name="UsernameLogin" 
+                              Text="Utente" 
+                              FontSize="40" 
+                              TextColor="Black" 
+                              FontAttributes="Bold" 
+                              FontFamily="PoppinsRegular"/>
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+
+            <Label Grid.Column="1"
+                   x:Name="BtnLogout"
+                   Text="Logout"
+                   FontFamily="PoppinsRegular"
+                   FontSize="35"
+                   TextColor="Black"
+                   VerticalOptions="Center"
+                   HorizontalOptions="End">
+
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnLogoutClicked"/>
+                    <PointerGestureRecognizer PointerEntered="OnLogoutHoverEnter" PointerExited="OnLogoutHoverExit" />
+                </Label.GestureRecognizers>
+            </Label>
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="40" 
+                                 Padding="50"
+                                 VerticalOptions="Center" 
+                                 HorizontalOptions="Center"
+                                 MaximumWidthRequest="1500"
+                                 WidthRequest="1500"> 
+
+                <Grid ColumnDefinitions="*, *" ColumnSpacing="40" HeightRequest="350">
+                    <Border Grid.Column="0" 
+                            BackgroundColor="#9FA8DA" 
+                            StrokeShape="RoundRectangle 15"
+                            StrokeThickness="0"
+                            Padding="20">
+
+                        <Grid RowDefinitions="Auto, *, Auto" RowSpacing="10">
+                            <Label Grid.Row="0" HorizontalOptions="Center">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="my" 
+                                              FontSize="45" 
+                                              TextColor="White" 
+                                              FontFamily="PoppinsThin" />
+                                        <Span Text="Books" 
+                                              FontSize="45" 
+                                              TextColor="White" 
+                                              FontAttributes="Bold" 
+                                              FontFamily="PoppinsRegular"/>
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+
+                            <Label Grid.Row="1"
+                                   Text="Cerca in una grande selezione di libri la tua prossima lettura e dai vita alla tua libreria personale con tutti i titoli che desideri leggere in futuro" 
+                                   TextColor="White" 
+                                   FontSize="20" 
+                                   FontFamily="PoppinsRegular"
+                                   VerticalOptions="Center"
+                                   HorizontalTextAlignment="Justify"/>
+
+                            <HorizontalStackLayout Grid.Row="2" Spacing="8" HorizontalOptions="Center" VerticalOptions="Center">
+
+                                <HorizontalStackLayout.GestureRecognizers>
+                                    <PointerGestureRecognizer PointerEntered="OnLibreriaHoverEnter"
+                                                              PointerExited="OnLibreriaHoverExit"/>
+                                    <TapGestureRecognizer Tapped="OnMyBooksTapped"/>
+                                </HorizontalStackLayout.GestureRecognizers>
+
+                                <Label x:Name="LblLibreriaText"
+                                       Text="Vai alla libreria" 
+                                       TextColor="White" 
+                                       FontSize="20"
+                                       FontFamily="PoppinsRegular"
+                                       VerticalOptions="Center"/>
+                                
+                                <Label x:Name="LblLibreriaIcon"
+                                       Text="&#xf02d;" 
+                                       FontFamily="FontAwesome" 
+                                       TextColor="White" 
+                                       VerticalOptions="Center" 
+                                       FontSize="20" />
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Border>
+
+
+                    <Border Grid.Column="1" 
+                            BackgroundColor="#D87D38" 
+                            StrokeShape="RoundRectangle 15"
+                            StrokeThickness="0"
+                            Padding="15">
+                        
+                        <Grid RowDefinitions="Auto, *, Auto" RowSpacing="10">
+                            <Label Grid.Row="0" HorizontalOptions="Center">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="recensioni" 
+                                              FontSize="45" 
+                                              TextColor="White" 
+                                              FontFamily="PoppinsThin" />
+                                        <Span Text="Libri" 
+                                              FontSize="45" 
+                                              TextColor="White" 
+                                              FontAttributes="Bold" 
+                                              FontFamily="PoppinsRegular"/>
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+
+                            <Label Grid.Row="1"
+                                   Text="Se desideri condividere con altri lettori le sensazioni, emozioni e opinioni che la lettura di un libro ti ha suscitato, recensionilibri fa al caso tuo: scrivi una recensione oppure lasciati ispirare da quelle di altri lettori per scegliere il tuo prossimo libro" 
+                                   TextColor="White" 
+                                   FontSize="20" 
+                                   FontFamily="PoppinsRegular"
+                                   VerticalOptions="Center"
+                                   HorizontalTextAlignment="Justify"/>
+
+                            <HorizontalStackLayout Grid.Row="2" Spacing="8" HorizontalOptions="Center" VerticalOptions="Center">
+
+                                <HorizontalStackLayout.GestureRecognizers>
+                                    <PointerGestureRecognizer PointerEntered="OnRecensioniHoverEnter"
+                                                              PointerExited="OnRecensioniHoverExit"/>
+                                    <TapGestureRecognizer Tapped="OnRecensioniClicked"/>
+                                </HorizontalStackLayout.GestureRecognizers>
+
+                                <Label x:Name="LblRecensioniText"
+                                       Text="Vai alle recensioni" 
+                                       TextColor="White" 
+                                       FontSize="20"
+                                       FontFamily="PoppinsRegular"
+                                       VerticalOptions="Center"/>
+                                
+                                <Label x:Name="LblRecensioniIcon"
+                                       Text="&#xf56b;" 
+                                       FontFamily="FontAwesome" 
+                                       TextColor="White" 
+                                       VerticalOptions="Center" 
+                                       FontSize="20" />
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+
+                <Grid ColumnDefinitions="*, 1.3*" ColumnSpacing="40" HeightRequest="400">
+                    <Border Grid.Column="0" 
+                            BackgroundColor="#C5A3D6" 
+                            StrokeShape="RoundRectangle 15"
+                            StrokeThickness="0"
+                            Padding="15">
+                        
+                        <Grid RowDefinitions="Auto, *, Auto" RowSpacing="10">
+                            <Label Grid.Row="0" HorizontalOptions="Center">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="reading" 
+                                              FontSize="45" 
+                                              TextColor="White" 
+                                              FontFamily="PoppinsThin" />
+                                        <Span Text="Stats" 
+                                              FontSize="45" 
+                                              TextColor="White" 
+                                              FontAttributes="Bold" 
+                                              FontFamily="PoppinsRegular"/>
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+
+                            <Label Grid.Row="1"
+                                   Text="Scopri che tipo di lettore sei analizzando i tuoi dati: visualizza i tuoi progressi, le tue abitudini di lettura e raggiungi nuovi obiettivi." 
+                                   TextColor="White" 
+                                   FontSize="20" 
+                                   FontFamily="PoppinsRegular"
+                                   VerticalOptions="Center"
+                                   HorizontalTextAlignment="Justify"/>                    
+
+                            <HorizontalStackLayout Grid.Row="2" Spacing="8" HorizontalOptions="Center" VerticalOptions="Center">
+
+                                <HorizontalStackLayout.GestureRecognizers>
+                                    <PointerGestureRecognizer PointerEntered="OnStatsHoverEnter"
+                                                              PointerExited="OnStatsHoverExit"/>
+                                    <TapGestureRecognizer Tapped="OnStatsClicked"/>
+                                </HorizontalStackLayout.GestureRecognizers>
+
+                                <Label x:Name="LblStatsText"
+                                       Text="Vai alle statistiche" 
+                                       TextColor="White" 
+                                       FontSize="20"
+                                       FontFamily="PoppinsRegular"
+                                       VerticalOptions="Center"/>
+                                
+                                <Label x:Name="LblStatsIcon"
+                                       Text="&#xf201;" 
+                                       FontFamily="FontAwesome" 
+                                       TextColor="White" 
+                                       VerticalOptions="Center" 
+                                       FontSize="20" />
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Border>
+
+
+                    <Border Grid.Column="1" 
+                            BackgroundColor="#F2B1B1" 
+                            StrokeShape="RoundRectangle 15"
+                            StrokeThickness="0"
+                            Padding="15">
+                        
+                        <Grid RowDefinitions="Auto, *, Auto" RowSpacing="10">
+                            <Label Grid.Row="0" HorizontalOptions="Center">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="libro" 
+                                              FontSize="45" 
+                                              TextColor="White" 
+                                              FontFamily="PoppinsThin" />
+                                        <Span Text="Perfetto" 
+                                              FontSize="45" 
+                                              TextColor="White" 
+                                              FontAttributes="Bold" 
+                                              FontFamily="PoppinsRegular"/>
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+
+                            <Label Grid.Row="1"
+                                   Text="Regalare un libro non è sempre facile, soprattutto se il destinatario ha dei gusti diversi dai nostri. Ecco perché abbiamo messo a tua disposizione libroPerfetto: rispondendo a una serie di semplici domande otterrai una selezione di libri perfetta per la persona a cui intendi fare questo regalo. Allora cosa aspetti? Provalo, non te ne pentirai!" 
+                                   TextColor="White" 
+                                   FontSize="20" 
+                                   FontFamily="PoppinsRegular"
+                                   VerticalOptions="Center"
+                                   HorizontalTextAlignment="Justify"/>
+
+                            <HorizontalStackLayout Grid.Row="2" Spacing="8" HorizontalOptions="Center" VerticalOptions="Center">
+
+                                <HorizontalStackLayout.GestureRecognizers>
+                                    <PointerGestureRecognizer PointerEntered="OnLibroPerfettoHoverEnter"
+                                                              PointerExited="OnLibroPerfettoHoverExit"/>
+                                    <TapGestureRecognizer Tapped="OnLibroPerfettoClicked"/>
+                                </HorizontalStackLayout.GestureRecognizers>
+
+                                <Label x:Name="LblLibroPerfettoText"
+                                       Text="Prova libroPerfetto" 
+                                       TextColor="White" 
+                                       FontSize="20"
+                                       FontFamily="PoppinsRegular"
+                                       VerticalOptions="Center"/>
+                                
+                                <Label x:Name="LblLibroPerfettoIcon"
+                                       Text="&#xf06b;" 
+                                       FontFamily="FontAwesome" 
+                                       TextColor="White" 
+                                       VerticalOptions="Center" 
+                                       FontSize="20" />
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

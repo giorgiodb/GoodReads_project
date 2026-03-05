@@ -1,0 +1,614 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:GoodReads.Models"
+             xmlns:views="clr-namespace:GoodReads.Views" 
+             x:DataType="views:LibraryPage"
+             x:Class="GoodReads.Views.LibraryPage"
+             Title="La tua Libreria"
+             BackgroundColor="#CDE4D0" 
+             Shell.NavBarIsVisible="False">
+    
+    <Grid RowDefinitions="Auto, *">    
+        <Grid Grid.Row="0" 
+              BackgroundColor="White" 
+              HeightRequest="100" 
+              Padding="20,0" 
+              ColumnDefinitions="*, Auto">
+
+            <HorizontalStackLayout Grid.Column="0" Spacing="25" VerticalOptions="Center">
+                <Label x:Name="BackArrow"
+                       Text="&#xf060;" 
+                       FontFamily="FontAwesome"
+                       FontSize="35"
+                       TextColor="Black"
+                       VerticalOptions="Center">
+                    
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBackClicked"/>
+                        <PointerGestureRecognizer PointerEntered="OnBackHoverEnter" 
+                                                  PointerExited="OnBackHoverExit" />
+                    </Label.GestureRecognizers>
+                </Label>
+                
+                <Label VerticalOptions="Center">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="ciao" 
+                                  FontSize="40" 
+                                  TextColor="Black" 
+                                  FontFamily="PoppinsThin" />
+                            <Span Text="Ospite" 
+                                  x:Name="UsernameLabel" 
+                                  FontSize="40" 
+                                  TextColor="Black" 
+                                  FontAttributes="Bold" 
+                                  FontFamily="PoppinsRegular"/>
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+            </HorizontalStackLayout>
+
+            <Label Grid.Column="1" 
+                   x:Name="BtnLogout" 
+                   Text="Logout" 
+                   FontFamily="PoppinsRegular" 
+                   FontSize="35" 
+                   TextColor="Black" 
+                   VerticalOptions="Center" 
+                   HorizontalOptions="End">
+
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnLogoutClicked"/>
+                    <PointerGestureRecognizer PointerEntered="OnLogoutHoverEnter" 
+                                              PointerExited="OnLogoutHoverExit" />
+                </Label.GestureRecognizers>
+            </Label>
+        </Grid>
+
+
+        <Border Grid.Row="1" 
+                StrokeShape="RoundRectangle 0,0,0,0"
+                StrokeThickness="0"
+                BackgroundColor="#9FA8DA" 
+                Padding="20"
+                Margin="0"
+                VerticalOptions="FillAndExpand"> 
+                
+            <Grid RowDefinitions="Auto, *">
+                <Grid Grid.Row="0" 
+                      ColumnDefinitions="Auto, *" 
+                      Margin="0,0,0,20">
+
+                    <Label Grid.Column="0" 
+                           VerticalOptions="Center" 
+                           HorizontalOptions="Start">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="my" 
+                                      FontSize="40" 
+                                      TextColor="White" 
+                                      FontFamily="PoppinsThin"/>
+                                <Span Text="Books" 
+                                      FontSize="40" 
+                                      TextColor="White" 
+                                      FontFamily="PoppinsRegular"/>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+
+                    <Border Grid.Column="1" 
+                            BackgroundColor="White" 
+                            StrokeShape="RoundRectangle 10" 
+                            StrokeThickness="0" 
+                            Padding="0" 
+                            HeightRequest="45" 
+                            WidthRequest="350" 
+                            HorizontalOptions="End" 
+                            VerticalOptions="Center">
+
+                        <Grid ColumnDefinitions="*, 50">
+                            <Entry x:Name="BookSearchBar" 
+                                   Grid.Column="0" 
+                                   Placeholder="Cerca il titolo di un libro" 
+                                   PlaceholderColor="Gray" 
+                                   TextColor="Black" 
+                                   FontSize="14" 
+                                   FontFamily="PoppinsRegular" 
+                                   VerticalOptions="Center" 
+                                   Margin="15,0,5,0"/>
+
+                            <Border x:Name="BtnSearch" 
+                                    Grid.Column="1" 
+                                    BackgroundColor="#7986CB" 
+                                    StrokeThickness="0" 
+                                    StrokeShape="RoundRectangle 0,10,10,0"> 
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnSearchPressed"/>
+                                    <PointerGestureRecognizer PointerEntered="OnSearchHoverEnter"
+                                                              PointerExited="OnSearchHoverExit"/>
+                                </Border.GestureRecognizers>
+
+                                <Label Text="&#xf002;" 
+                                       FontFamily="FontAwesome" 
+                                       TextColor="White" 
+                                       FontSize="18" 
+                                       HorizontalOptions="Center" 
+                                       VerticalOptions="Center"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+
+                <Border Grid.Row="1"
+                        BackgroundColor="White" 
+                        StrokeShape="RoundRectangle 20" 
+                        StrokeThickness="0"
+                        Padding="30">
+
+                    <Grid RowDefinitions="Auto, *">
+                        <Grid Grid.Row="0" ColumnDefinitions="Auto, *" Margin="0,0,0,30">
+                            <Border Grid.Column="0"
+                                    BackgroundColor="#F3F3F3"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 20"
+                                    HeightRequest="45"
+                                    WidthRequest="260"
+                                    HorizontalOptions="Start"
+                                    Padding="4">
+                                
+                                <Grid ColumnDefinitions="*, *">
+                                    
+                                    <Border x:Name="TabAll"
+                                            BackgroundColor="White" 
+                                            StrokeShape="RoundRectangle 16"
+                                            StrokeThickness="0">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnTabAllClicked"/>
+                                        </Border.GestureRecognizers>
+                                        <Label x:Name="LblTabAllBook" 
+                                            Text="Da leggere" 
+                                            TextColor="Black" 
+                                            FontAttributes="Bold" 
+                                            HorizontalOptions="Center" 
+                                            VerticalOptions="Center"
+                                            FontFamily="PoppinsRegular"/>
+                                    </Border>
+
+                                    <Border Grid.Column="1"
+                                            x:Name="TabRead"
+                                            BackgroundColor="Transparent" 
+                                            StrokeShape="RoundRectangle 16"
+                                            StrokeThickness="0">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnTabReadClicked"/>
+                                        </Border.GestureRecognizers>
+                                        <Label x:Name="LblTabReadBook" 
+                                                Text="Letti" 
+                                                TextColor="Gray" 
+                                                HorizontalOptions="Center" 
+                                                VerticalOptions="Center"
+                                                FontFamily="PoppinsRegular"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <Border x:Name="BorderCountLetti"
+                                    Grid.Column="1"
+                                    BackgroundColor="#E8EAF6" 
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 10"
+                                    Padding="15, 8"
+                                    HorizontalOptions="End"
+                                    VerticalOptions="Center">
+
+                                <Label x:Name="LblCountLetti"
+                                       Text=""
+                                       TextColor="#3F51B5" 
+                                       FontSize="18"
+                                       FontFamily="PoppinsRegular"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"
+                                       IsVisible="False"/>
+                            </Border>
+                        </Grid>
+
+                        <CollectionView Grid.Row="1" ItemsSource="{Binding LibriVisualizzati}">
+                            <CollectionView.ItemsLayout>
+                                <GridItemsLayout Orientation="Vertical" 
+                                                Span="6" 
+                                                HorizontalItemSpacing="10" 
+                                                VerticalItemSpacing="15"/>
+                            </CollectionView.ItemsLayout>
+
+                            <CollectionView.EmptyView>
+                                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="10">
+                                    <Label Text="La tua libreria è vuota." 
+                                           TextColor="Gray" 
+                                           HorizontalOptions="Center" 
+                                           FontSize="25" 
+                                           FontFamily="PoppinsRegular"/>
+                                    <Label Text="Cerca un libro sopra per iniziare!" 
+                                           TextColor="#9FA8DA" 
+                                           HorizontalOptions="Center" 
+                                           FontSize="25" 
+                                           FontFamily="PoppinsRegular"/>
+                                </VerticalStackLayout>
+                            </CollectionView.EmptyView>
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:LibroUtente">
+                                    <Grid RowDefinitions="300, 80" 
+                                          RowSpacing="5" 
+                                          VerticalOptions="Start">
+                                        
+                                        <Border Grid.Row="0"
+                                                StrokeShape="RoundRectangle 10" 
+                                                StrokeThickness="0"
+                                                Padding="0"
+                                                WidthRequest="250"
+                                                BackgroundColor="#F0F0F0"
+                                                HorizontalOptions="Start">
+
+                                            <Grid>
+                                                <Image Source="{Binding Immagine}" Aspect="AspectFill"/>
+
+                                                <Border BackgroundColor="{Binding ColoreSfondo}"
+                                                        IsVisible="{Binding IsDaLeggere}"
+                                                        StrokeShape="RoundRectangle 20"
+                                                        HeightRequest="35"
+                                                        WidthRequest="35"
+                                                        HorizontalOptions="End"
+                                                        VerticalOptions="Start"
+                                                        Margin="10"
+                                                        StrokeThickness="0"
+                                                        ZIndex="10"> 
+                                                        <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer Tapped="OnTapReadBookClicked" 
+                                                                              CommandParameter="{Binding .}"/>
+                                                        <PointerGestureRecognizer PointerEntered="OnToReadBookHoverEnter"
+                                                                                  PointerExited="OnToReadBookHoverExit"/>
+                                                        </Border.GestureRecognizers>
+
+                                                    <Label Text="&#xe0bb;" 
+                                                        TextColor="Purple"
+                                                        FontFamily="FontAwesome" 
+                                                        FontSize="16"
+                                                        HorizontalOptions="Center"
+                                                        VerticalOptions="Center"/>
+                                                </Border>
+
+                                                <Border BackgroundColor="{Binding ColoreSfondo}"
+                                                        IsVisible="{Binding IsDaCancellare}"
+                                                        StrokeShape="RoundRectangle 20"
+                                                        HeightRequest="35"
+                                                        WidthRequest="35"
+                                                        HorizontalOptions="End"
+                                                        VerticalOptions="End"
+                                                        Margin="10"
+                                                        StrokeThickness="0">
+
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer Tapped="OnActionTapped" 
+                                                                              CommandParameter="{Binding .}"/>
+                                                        <PointerGestureRecognizer PointerEntered="OnButtonHoverEnter"
+                                                                                  PointerExited="OnButtonHoverExit"/>
+                                                    </Border.GestureRecognizers>
+
+                                                    <Label Text="{Binding IconaBottone}" 
+                                                           TextColor="{Binding ColoreIcona}"
+                                                           FontFamily="FontAwesome" 
+                                                           FontSize="16"
+                                                           HorizontalOptions="Center"
+                                                           VerticalOptions="Center"/>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+
+                                        <VerticalStackLayout Grid.Row="1" 
+                                                             Spacing="0" 
+                                                             HorizontalOptions="Start" 
+                                                             MaximumWidthRequest="140">
+                                            <Label Text="{Binding Titolo}" 
+                                                   TextColor="Black" 
+                                                   FontAttributes="Bold" 
+                                                   FontSize="15" 
+                                                   HorizontalTextAlignment="Start" 
+                                                   LineBreakMode="TailTruncation" 
+                                                   MaxLines="2"/>
+
+                                            <Label Text="{Binding Autore}" 
+                                                   TextColor="Gray" 
+                                                   FontSize="13" 
+                                                   HorizontalTextAlignment="Start" 
+                                                   LineBreakMode="TailTruncation" 
+                                                   MaxLines="1"/>
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+
+        <Grid x:Name="SearchResultsModal"
+              Grid.Row="0" 
+              Grid.RowSpan="2"
+              BackgroundColor="#80000000"
+              IsVisible="False"
+              ZIndex="999">
+
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 20"
+                    WidthRequest="1500"
+                    HeightRequest="800"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Padding="20">
+                
+                <Grid RowDefinitions="Auto, *">
+                    <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,0,0,15">
+                        <Label Grid.Column="0" VerticalOptions="Center">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Risultati per: " 
+                                        FontSize="28" 
+                                        FontFamily="PoppinsRegular" 
+                                        TextColor="Black" 
+                                        FontAttributes="Bold"/>
+                                    
+                                    <Span x:Name="LblTitoloCercato"
+                                        Text=""
+                                        FontSize="28" 
+                                        FontFamily="PoppinsThin" 
+                                        TextColor="Black" 
+                                        FontAttributes="Italic"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        
+                        <Label x:Name="BtnCloseModal"
+                               Grid.Column="1" 
+                               Text="&#xf00d;" 
+                               FontFamily="FontAwesome" 
+                               FontSize="28" 
+                               TextColor="Gray"
+                               VerticalOptions="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnCloseModalSearchClicked"/>
+                                <PointerGestureRecognizer PointerEntered="OnCloseModalSearchHoverEnter"
+                                                          PointerExited="OnCloseModalSearchHoverExit"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
+
+                    <CollectionView Grid.Row="1" ItemsSource="{Binding RisultatiRicerca}">
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical" 
+                                             Span="7" 
+                                             HorizontalItemSpacing="10" 
+                                             VerticalItemSpacing="15"/>
+                        </CollectionView.ItemsLayout>
+                        
+                        <CollectionView.EmptyView>
+                            <Label Text="Nessun risultato trovato." 
+                                   TextColor="Gray" 
+                                   HorizontalOptions="Center" 
+                                   VerticalOptions="Center"/>
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:LibroUtente">
+                                <Grid RowDefinitions="230, 80" RowSpacing="5">
+                                    <Border StrokeThickness="0" 
+                                            BackgroundColor="Transparent" 
+                                            Padding="0">
+
+                                        <Grid>
+                                            <Border Grid.Row="0" 
+                                                StrokeShape="RoundRectangle 10" 
+                                                StrokeThickness="0" 
+                                                BackgroundColor="#F0F0F0">
+                                                <Image Source="{Binding Immagine}" 
+                                                    Aspect="AspectFill"/>
+                                            </Border>
+                                            <Border BackgroundColor="{Binding ColoreSfondo}" 
+                                                    StrokeShape="RoundRectangle 20" 
+                                                    HeightRequest="35" 
+                                                    WidthRequest="35" 
+                                                    HorizontalOptions="End" 
+                                                    VerticalOptions="End"
+                                                    Margin="10" 
+                                                    StrokeThickness="0">
+
+                                                <Border.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="OnActionTapped" 
+                                                                          CommandParameter="{Binding .}"/>
+                                                    <PointerGestureRecognizer PointerEntered="OnButtonHoverEnter" 
+                                                                              PointerExited="OnButtonHoverExit"/>
+                                                </Border.GestureRecognizers>
+
+                                                <Label Text="{Binding IconaBottone}" 
+                                                       TextColor="{Binding ColoreIcona}" 
+                                                       FontFamily="FontAwesome" 
+                                                       FontSize="16" 
+                                                       HorizontalOptions="Center" 
+                                                       VerticalOptions="Center"/>
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+
+                                    <VerticalStackLayout Grid.Row="1" 
+                                                         Spacing="0" 
+                                                         HorizontalOptions="Start" 
+                                                         MaximumWidthRequest="160">
+                                        <Label Text="{Binding Titolo}" 
+                                               TextColor="Black" 
+                                               FontAttributes="Bold" 
+                                               FontSize="15" 
+                                               HorizontalTextAlignment="Start" 
+                                               LineBreakMode="TailTruncation" 
+                                               MaxLines="2"/>
+
+                                        <Label Text="{Binding Autore}" 
+                                               TextColor="Gray" 
+                                               FontSize="13" 
+                                               HorizontalTextAlignment="Start" 
+                                               LineBreakMode="TailTruncation" 
+                                               MaxLines="1"/>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Grid>
+            </Border>
+        </Grid>
+
+
+        <Grid x:Name="ConfirmationOverlay"
+              Grid.Row="0"
+              Grid.RowSpan="2"
+              BackgroundColor="#99000000"
+              IsVisible="False"
+              ZIndex="1000"> 
+
+            <Border BackgroundColor="White"
+                StrokeShape="RoundRectangle 20"
+                WidthRequest="400"
+                HeightRequest="250"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Padding="30">
+
+                <VerticalStackLayout Spacing="20" VerticalOptions="Center">
+                    <Label Text="Conferma Azione"
+                        FontSize="22"
+                        FontFamily="PoppinsRegular"
+                        FontAttributes="Bold"
+                        TextColor="Black"
+                        HorizontalOptions="Center"/>
+
+                    <Label x:Name="LblMessaggioConferma"
+                        Text="Vuoi davvero procedere?"
+                        FontSize="16"
+                        TextColor="Gray"
+                        HorizontalTextAlignment="Center"
+                        HorizontalOptions="Center"/>
+
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="20" Margin="0,15,0,0">
+                        <Border Grid.Column="0"
+                                BackgroundColor="#F0F0F0"
+                                StrokeShape="RoundRectangle 10"
+                                HeightRequest="45"
+                                StrokeThickness="0">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnAnnullaModalClicked"/>
+                                <PointerGestureRecognizer PointerEntered="OnAnnullaModalHoverEnter" 
+                                                          PointerExited="OnAnnullaModalHoverExit"/>
+                            </Border.GestureRecognizers>
+
+                            <Label x:Name="BtnNo" 
+                                   Text="Annulla" 
+                                   TextColor="Black" 
+                                   VerticalOptions="Center" 
+                                   HorizontalOptions="Center" 
+                                   FontFamily="PoppinsRegular"/>
+                        </Border>
+
+                        <Border Grid.Column="1"
+                                BackgroundColor="#7986CB"
+                                StrokeShape="RoundRectangle 10"
+                                HeightRequest="45"
+                                StrokeThickness="0">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnConfermaModalClicked"/>
+                                <PointerGestureRecognizer PointerEntered="OnConfermaModalHoverEnter" 
+                                                          PointerExited="OnConfermaModalHoverExit"/>
+                            </Border.GestureRecognizers>
+
+                            <Label x:Name="BtnSi" 
+                                   Text="" 
+                                   TextColor="White" 
+                                   VerticalOptions="Center" 
+                                   HorizontalOptions="Center" 
+                                   FontAttributes="Bold" 
+                                   FontFamily="PoppinsRegular"/>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        
+        <Grid x:Name="NoResultsOverlay"
+              Grid.Row="0"
+              Grid.RowSpan="2"
+              BackgroundColor="#99000000"
+              IsVisible="False"
+             ZIndex="1001"> 
+
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 20"
+                    WidthRequest="350"
+                    HeightRequest="300"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Padding="30">
+            
+                <VerticalStackLayout Spacing="15" VerticalOptions="Center">
+                    <Label Text="&#xf119;" 
+                           FontFamily="FontAwesome"
+                           FontSize="60"
+                           TextColor="#9FA8DA"
+                           HorizontalOptions="Center"/>
+
+                    <Label Text="Ops!"
+                            FontSize="26"
+                            FontFamily="PoppinsRegular"
+                            FontAttributes="Bold"
+                            TextColor="Black"
+                            HorizontalOptions="Center"/>
+
+                    <Label Text="Non abbiamo trovato nessun libro con questo titolo."
+                           FontSize="16"
+                           TextColor="Gray"
+                           FontFamily="PoppinsRegular"
+                           HorizontalTextAlignment="Center"
+                           HorizontalOptions="Center"/>
+
+                    <Border x:Name="BtnTryAgainSearch"
+                            BackgroundColor="#7986CB"
+                            StrokeShape="RoundRectangle 10"
+                            HeightRequest="45"
+                            WidthRequest="150"
+                            HorizontalOptions="Center"
+                            Margin="0,15,0,0"
+                            StrokeThickness="0">
+                        
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCloseNoResultsClicked"/>
+                            <PointerGestureRecognizer PointerEntered="OnErrorSearchHoverEnter" 
+                                                      PointerExited="OnErrorSearchHoverExit"/>
+                        </Border.GestureRecognizers>
+
+                        <Label Text="Riprova" 
+                            TextColor="White" 
+                            VerticalOptions="Center" 
+                            HorizontalOptions="Center" 
+                            FontAttributes="Bold" 
+                            FontFamily="PoppinsRegular"/>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

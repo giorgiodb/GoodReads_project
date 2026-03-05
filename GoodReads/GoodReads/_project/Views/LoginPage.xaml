@@ -1,0 +1,564 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GoodReads.Views.LoginPage"
+             BackgroundColor="#CDE6D9"
+             Title="Login"
+             Shell.NavBarIsVisible="False">
+    
+    <Grid>
+        <ScrollView>
+            <Grid>
+                <Border StrokeShape="RoundRectangle 20"
+                        StrokeThickness="0"
+                        BackgroundColor="White"
+                        WidthRequest="550"
+                        VerticalOptions="Center"
+                        HorizontalOptions="Center"
+                        Padding="0">
+
+                    <Grid RowDefinitions="Auto, *">
+                        
+                        <Grid Grid.Row="0" 
+                              BackgroundColor="#D9702F" 
+                              HeightRequest="100"
+                              Padding="20">
+                            <Label Grid.Row="0" HorizontalOptions="Center">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="good" 
+                                              FontSize="45" 
+                                              TextColor="White" 
+                                              FontFamily="PoppinsThin" />
+                                        <Span Text="Reads" 
+                                              FontSize="45" 
+                                              TextColor="White" 
+                                              FontAttributes="Bold" 
+                                              FontFamily="PoppinsRegular"/>
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                        </Grid>
+
+                        <VerticalStackLayout Grid.Row="1" Padding="30" Spacing="20">
+
+                            <Label Text="JoinUs."
+                                   FontSize="35"
+                                   TextColor="#D9702F"
+                                   HorizontalOptions="Center"
+                                   FontAttributes="Bold"
+                                   FontFamily="PoppinsRegular"
+                                   Margin="0,10,0,10" />
+
+                            <Label x:Name="ErrorLogin" 
+                                   Text="" 
+                                   TextColor="Red" 
+                                   FontSize="15" 
+                                   Opacity="0" 
+                                   HeightRequest="15" 
+                                   Margin="0,2,5,0"
+                                   HorizontalOptions="Center"/> 
+
+
+                            <Border Margin="0,5,0,0"
+                                    Stroke="#E0E0E0"
+                                    StrokeThickness="2" 
+                                    StrokeShape="RoundRectangle 5" 
+                                    Padding="10,0">
+                                <Entry x:Name="UsernameEntry"
+                                       Placeholder="Username" 
+                                       TextColor="Black" 
+                                       FontSize="16"
+                                       FontFamily="PoppinsRegular"
+                                       BackgroundColor="Transparent"/>
+                            </Border>
+
+
+                            <Border Margin="0,5,0,0"
+                                    Stroke="#E0E0E0"
+                                    StrokeThickness="2" 
+                                    StrokeShape="RoundRectangle 5" 
+                                    Padding="10,0">
+                                <Grid ColumnDefinitions="*, Auto" VerticalOptions="Center">
+
+                                    <Entry x:Name="PasswordEntry" 
+                                           Grid.Column="0"
+                                           Placeholder="Password" 
+                                           IsPassword="True" 
+                                           TextColor="Black" 
+                                           FontSize="16"
+                                           FontFamily="PoppinsRegular"
+                                           BackgroundColor="Transparent"/>
+
+                                    <Label x:Name="EyeIcon"
+                                           Grid.Column="1"
+                                           Text="&#xf06e;" 
+                                           FontFamily="FontAwesome"
+                                           FontSize="24"
+                                           TextColor="Gray"
+                                           VerticalOptions="Center"
+                                           Margin="5,0,0,0"> 
+                                        <Label.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnEyeIconClicked"/>
+                                        </Label.GestureRecognizers>
+                                    </Label>
+                                </Grid>
+                            </Border>
+
+                            <HorizontalStackLayout HorizontalOptions="Start" Spacing="5" Margin="0,10,0,20">
+                                <Label Text="Password dimenticata?"
+                                       TextColor="Gray"
+                                       FontSize="18"
+                                       FontFamily="PoppinsRegular"
+                                       VerticalOptions="Center"/>
+
+                                <Label x:Name="LabelRecuperaPass"
+                                       Text="Recupera"
+                                       TextColor="Black" 
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       FontFamily="PoppinsRegular"
+                                       VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnOpenModalRecuperoClicked" />
+                                        <PointerGestureRecognizer PointerEntered="OnRecuperaHoverEnter" 
+                                                                  PointerExited="OnRecuperaHoverExit"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </HorizontalStackLayout>
+
+                            <Button x:Name="BtnAccedi"
+                                    Text="ACCEDI"
+                                    Clicked="OnLoginClicked"
+                                    BackgroundColor="#D9702F"
+                                    TextColor="White"
+                                    HeightRequest="50"
+                                    FontSize="20"
+                                    FontFamily="PoppinsRegular"
+                                    Margin="0,10,0,0">
+
+                                <Button.GestureRecognizers>
+                                    <PointerGestureRecognizer PointerEntered="OnLoginBtnHoverEnter"
+                                                              PointerExited="OnLoginBtnHoverExit"/>
+                                </Button.GestureRecognizers>
+                            </Button>
+
+
+                            <HorizontalStackLayout HorizontalOptions="Center" Spacing="5" Margin="0,10,0,20">
+                                <Label Text="Non hai ancora un account?"
+                                       TextColor="Gray"
+                                       FontSize="18"
+                                       FontFamily="PoppinsRegular"
+                                       VerticalOptions="Center"/>
+
+                                <Label x:Name="LabelRegistrati"
+                                       Text="Registrati"
+                                       TextColor="Black" 
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       FontFamily="PoppinsRegular"
+                                       VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnRegisterLinkTapped" />
+                                        <PointerGestureRecognizer PointerEntered="OnRegisterHoverEnter" 
+                                                                  PointerExited="OnRegisterHoverExit"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+            </Grid>
+        </ScrollView>
+
+
+        <Grid x:Name="ModalRecoveryOverlay" 
+              IsVisible="False" 
+              ZIndex="1000"
+              BackgroundColor="#99000000">
+
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnCloseModalRecuperoClicked"/>
+            </Grid.GestureRecognizers>
+
+            <Border BackgroundColor="White" 
+                    StrokeShape="RoundRectangle 20" 
+                    WidthRequest="500"
+                    HeightRequest="450"
+                    VerticalOptions="Center" 
+                    HorizontalOptions="Center"
+                    Padding="30"
+                    StrokeThickness="0">
+                
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer />
+                </Border.GestureRecognizers>
+
+                <Grid RowDefinitions="Auto, *">
+                    
+                    <Label Grid.Row="0"
+                           x:Name="BtnCloseModal"
+                           Text="&#xf00d;" 
+                           FontFamily="FontAwesome" 
+                           FontSize="24" 
+                           TextColor="#999999"
+                           HorizontalOptions="End" 
+                           VerticalOptions="Start"
+                           Margin="0,-10,-10,0">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCloseModalRecuperoClicked"/>
+                            <PointerGestureRecognizer PointerEntered="OnCloseModalRecuperoEnter"
+                                                      PointerExited="OnCloseModalRecuperoExit"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+
+                    <Grid Grid.Row="1" Margin="0,10,0,0">
+
+                        <Grid x:Name="RecStep1" 
+                              IsVisible="True" 
+                              RowDefinitions="Auto, *, Auto"> 
+                            <VerticalStackLayout Grid.Row="0" Spacing="10">
+                                <Label Text="Inserisci la tua mail" 
+                                       FontSize="34" 
+                                       TextColor="Black" 
+                                       FontFamily="PoppinsRegular" 
+                                       HorizontalOptions="Center"
+                                       HorizontalTextAlignment="Center"/>
+                                
+                                <Label Text="Una volta convalidata riceverai un codice che ti permetterà di accedere all'area riservata così da poter reimpostare la tua password." 
+                                       TextColor="Gray" 
+                                       FontSize="17" 
+                                       HorizontalTextAlignment="Justify"
+                                       Margin="0,15,0,0"/>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Row="1" VerticalOptions="Center">
+                                <Border BackgroundColor="#F5F5F5" 
+                                        StrokeThickness="0" 
+                                        StrokeShape="RoundRectangle 10" 
+                                        Padding="15,5" 
+                                        HeightRequest="50">
+                                    <Entry x:Name="RecEmailEntry" 
+                                           Placeholder="Email" 
+                                           Keyboard="Email" 
+                                           TextColor="Black"
+                                           FontSize="17" 
+                                           PlaceholderColor="Gray" 
+                                           FontFamily="PoppinsRegular"
+                                           BackgroundColor="Transparent"/>
+                                </Border>
+
+                                <Label x:Name="LabelErrorStep1"
+                                       Text="Errore placeholder" 
+                                       TextColor="Red" 
+                                       FontSize="14"
+                                       HorizontalOptions="Center"
+                                       IsVisible="True"      
+                                       Opacity="0"           
+                                       HeightRequest="20"    
+                                       Margin="0,10,0,0"/>
+                            </VerticalStackLayout>
+
+                            <Button Grid.Row="2"
+                                    Text="VERIFICA" 
+                                    Clicked="OnSendCodeClicked" 
+                                    BackgroundColor="#D9702F" 
+                                    TextColor="White" 
+                                    FontAttributes="Bold"
+                                    FontFamily="PoppinsRegular"
+                                    HeightRequest="50" 
+                                    CornerRadius="10"
+                                    FontSize="18"
+                                    VerticalOptions="End"
+                                    Margin="0,0,0,0"> 
+                                <Button.GestureRecognizers>
+                                    <PointerGestureRecognizer PointerEntered="OnButtonRecuperoHoverEnter"
+                                                              PointerExited="OnButtonRecuperoHoverExit"/>
+                                </Button.GestureRecognizers>
+                            </Button>
+                        </Grid>
+
+                        <Grid x:Name="RecStep2" 
+                              IsVisible="False" 
+                              RowDefinitions="Auto, *, Auto">
+
+                            <VerticalStackLayout Grid.Row="0" Spacing="5">
+                                <Label Text="Inserisci il codice ricevuto" 
+                                       FontSize="32" 
+                                       TextColor="Black" 
+                                       FontFamily="PoppinsRegular" 
+                                       HorizontalOptions="Center"
+                                       HorizontalTextAlignment="Center"/>
+
+                                <Label x:Name="LabelEmailSend" 
+                                       Text="" 
+                                       TextColor="Gray" 
+                                       FontSize="17" 
+                                       HorizontalTextAlignment="Center"
+                                       Margin="0,10,0,0"/>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Row="1" VerticalOptions="Center">
+                                <HorizontalStackLayout Spacing="15" HorizontalOptions="Center" HeightRequest="60">
+                                    <Border BackgroundColor="#E0E0E0" 
+                                            StrokeShape="RoundRectangle 10" 
+                                            WidthRequest="60" 
+                                            HeightRequest="70" 
+                                            StrokeThickness="0">
+                                        <Entry x:Name="OtpDigit1" 
+                                               Keyboard="Numeric" 
+                                               MaxLength="1" 
+                                               HorizontalTextAlignment="Center" 
+                                               VerticalTextAlignment="Center"
+                                               FontSize="25" 
+                                               FontAttributes="Bold"
+                                               TextColor="Black" 
+                                               TextChanged="OnOtpDigitChanged"/>
+                                    </Border>
+                                    <Border BackgroundColor="#E0E0E0" 
+                                            StrokeShape="RoundRectangle 10" 
+                                            WidthRequest="60" 
+                                            HeightRequest="70" 
+                                            StrokeThickness="0">
+                                        <Entry x:Name="OtpDigit2" 
+                                               Keyboard="Numeric" 
+                                               MaxLength="1" 
+                                               HorizontalTextAlignment="Center" 
+                                               VerticalTextAlignment="Center" 
+                                               FontSize="25" 
+                                               FontAttributes="Bold" 
+                                               TextColor="Black" 
+                                               TextChanged="OnOtpDigitChanged"/>
+                                    </Border>
+                                    <Border BackgroundColor="#E0E0E0" 
+                                            StrokeShape="RoundRectangle 10" 
+                                            WidthRequest="60" 
+                                            HeightRequest="70" 
+                                            StrokeThickness="0">
+                                        <Entry x:Name="OtpDigit3" 
+                                               Keyboard="Numeric" 
+                                               MaxLength="1" 
+                                               HorizontalTextAlignment="Center" 
+                                               VerticalTextAlignment="Center" 
+                                               FontSize="25" 
+                                               FontAttributes="Bold" 
+                                               TextColor="Black" 
+                                               TextChanged="OnOtpDigitChanged"/>
+                                    </Border>
+                                    <Border BackgroundColor="#E0E0E0" 
+                                            StrokeShape="RoundRectangle 10" 
+                                            WidthRequest="60" 
+                                            HeightRequest="70" 
+                                            StrokeThickness="0">
+                                        <Entry x:Name="OtpDigit4" 
+                                               Keyboard="Numeric" 
+                                               MaxLength="1" 
+                                               HorizontalTextAlignment="Center" 
+                                               VerticalTextAlignment="Center" 
+                                               FontSize="25" 
+                                               FontAttributes="Bold" 
+                                               TextColor="Black" 
+                                               TextChanged="OnOtpDigitChanged"/>
+                                    </Border>
+                                </HorizontalStackLayout>
+
+                                <Label x:Name="LabelErrorStep2"
+                                       Text="Errore placeholder" 
+                                       TextColor="Red" 
+                                       FontSize="14"
+                                       HorizontalOptions="Center"
+                                       IsVisible="True"      
+                                       Opacity="0"           
+                                       HeightRequest="20"    
+                                       Margin="0,20,0,0"/>
+                            </VerticalStackLayout>
+
+
+                            <Button Grid.Row="2"
+                                    Text="VERIFICA" 
+                                    Clicked="OnVerifyCodeClicked" 
+                                    BackgroundColor="#D9702F" 
+                                    TextColor="White" 
+                                    FontAttributes="Bold"
+                                    FontFamily="PoppinsRegular"
+                                    FontSize="18"
+                                    HeightRequest="50" 
+                                    CornerRadius="10"
+                                    Margin="0,20,0,0">
+                                <Button.GestureRecognizers>
+                                    <PointerGestureRecognizer PointerEntered="OnButtonRecuperoHoverEnter"
+                                                              PointerExited="OnButtonRecuperoHoverExit"/>
+                                </Button.GestureRecognizers>
+                            </Button>
+                        </Grid>
+
+                        <Grid x:Name="RecStep3" 
+                              IsVisible="False" 
+                              RowDefinitions="Auto, *, Auto">
+
+                            <VerticalStackLayout Grid.Row="0" Spacing="20">
+                                <Label Text="Reimposta la tua password" 
+                                       FontSize="30" 
+                                       TextColor="Black" 
+                                       FontFamily="PoppinsRegular" 
+                                       HorizontalOptions="Center"
+                                       HorizontalTextAlignment="Center"/>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Row="1" Spacing="0" VerticalOptions="Center">
+                                <Border BackgroundColor="#F5F5F5" 
+                                        StrokeThickness="0" 
+                                        StrokeShape="RoundRectangle 10" 
+                                        Padding="15,0" 
+                                        HeightRequest="50">
+                                    <Grid ColumnDefinitions="*, Auto">
+                                        <Entry x:Name="RecNewPassEntry" 
+                                               Grid.Column="0" 
+                                               Placeholder="Nuova password" 
+                                               IsPassword="True" 
+                                               TextColor="Black"
+                                               FontSize="17"
+                                               FontFamily="PoppinsRegular" 
+                                               PlaceholderColor="Gray" 
+                                               VerticalOptions="Center"
+                                               TextChanged="OnNewPassTextChanged"/>
+                                        <Label x:Name="EyeIconRecupero"
+                                               Grid.Column="1" 
+                                               Text="&#xf06e;" 
+                                               FontFamily="FontAwesome" 
+                                               TextColor="Gray"
+                                               FontSize="22"
+                                               VerticalOptions="Center">
+                                            <Label.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnEyeIconClicked"/>
+                                            </Label.GestureRecognizers>
+                                        </Label>
+                                    </Grid>
+                                </Border>
+
+                                <Label x:Name="LabelPassRequirements"
+                                       Text="Serve: 8 car, 1 Maiusc, 1 Num, 1 Simbolo"
+                                       TextColor="Red"
+                                       FontSize="11"
+                                       HorizontalOptions="End"
+                                       IsVisible="True"
+                                       Opacity="0"
+                                       Margin="0,5,0,10"/>
+
+                                <Border BackgroundColor="#F5F5F5" 
+                                        StrokeThickness="0" 
+                                        StrokeShape="RoundRectangle 10" 
+                                        Padding="15,0"
+                                        HeightRequest="50">
+                                    <Entry x:Name="RecConfirmPassEntry" 
+                                           Placeholder="Conferma nuova password" 
+                                           IsPassword="True" 
+                                           TextColor="Black"
+                                           FontSize="17"
+                                           FontFamily="PoppinsRegular"  
+                                           PlaceholderColor="Gray" 
+                                           VerticalOptions="Center"/>
+                                </Border>
+
+                                <Label x:Name="LabelErrorStep3"
+                                       Text="Le password non coincidono"
+                                       TextColor="Red"
+                                       FontSize="14"
+                                       HorizontalOptions="Center"
+                                       IsVisible="True"
+                                       Opacity="0"
+                                       HeightRequest="20"
+                                       Margin="0,20,0,0"/>
+                            </VerticalStackLayout>
+
+                            <Button Grid.Row="2"
+                                    Text="AGGIORNA" 
+                                    Clicked="OnResetFinalClicked" 
+                                    BackgroundColor="#D9702F" 
+                                    TextColor="White" 
+                                    FontAttributes="Bold"
+                                    FontFamily="PoppinsRegular"
+                                    FontSize="18"
+                                    HeightRequest="50" 
+                                    CornerRadius="10"
+                                    Margin="0,20,0,0">
+                                <Button.GestureRecognizers>
+                                    <PointerGestureRecognizer PointerEntered="OnButtonRecuperoHoverEnter"
+                                                            PointerExited="OnButtonRecuperoHoverExit"/>
+                                </Button.GestureRecognizers>
+                            </Button>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+
+        <Grid x:Name="SuccessRecoveryPopup"
+              IsVisible="False"
+              BackgroundColor="#99000000" 
+              HorizontalOptions="Fill"
+              VerticalOptions="Fill"
+              ZIndex="2000"> 
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 20"
+                    StrokeThickness="0"
+                    WidthRequest="350"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center"
+                    Padding="30">
+                
+                <VerticalStackLayout Spacing="20" VerticalOptions="Center">
+        
+                    <Border BackgroundColor="#2ECC71" 
+                            Stroke="Transparent"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 40" 
+                            HeightRequest="80" 
+                            WidthRequest="80" 
+                            Padding="0" 
+                            HorizontalOptions="Center">
+                        
+                        <Label Text="&#xf058;" 
+                            FontFamily="FontAwesome" 
+                            TextColor="White" 
+                            FontSize="40" 
+                            HorizontalOptions="Center" 
+                            VerticalOptions="Center"/>
+                    </Border>
+
+                    <Label Text="Password Aggiornata!"
+                           TextColor="#333333"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           FontFamily="PoppinsRegular"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Label Text="La tua password è stata modificata con successo."
+                           TextColor="Gray"
+                           FontSize="14"
+                           FontFamily="PoppinsRegular"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Button x:Name="BtnSuccessoRecupero"
+                            Text="Continua"
+                            BackgroundColor="#5B2C6F" 
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontFamily="PoppinsRegular"
+                            CornerRadius="25"
+                            HeightRequest="50"
+                            Clicked="OnCloseSuccessRecoveryClicked">
+
+                        <Button.GestureRecognizers>
+                            <PointerGestureRecognizer PointerEntered="OnSuccessBtnHoverEnter"
+                                                      PointerExited="OnSuccessBtnHoverExit"/>
+                        </Button.GestureRecognizers>
+
+                    </Button>
+
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>   
+</ContentPage>
